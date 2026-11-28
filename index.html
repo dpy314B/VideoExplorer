@@ -1,0 +1,2996 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Álbum familiar</title>
+  <style>
+    /* ====================================================================
+       1. VARIABLES Y ESTILOS BASE
+       ==================================================================== */
+    :root {
+      --ink: #34251b;
+      --muted: #887969;
+      --paper: #f3ecdf;
+      --green: #5d3924;
+      --line: #d8c8ad;
+      --shadow: 0 12px 28px #432a181c;
+    }
+
+    * {
+      box-sizing: border-box;
+      /*scrollbar-color: #9a7650 #eee4d3;*/
+      scrollbar-color: #9e9e9e #e6e6e6;
+      scrollbar-width: thin;
+    }
+
+    *::-webkit-scrollbar {
+      width: 11px;
+      height: 11px;
+    }
+
+    *::-webkit-scrollbar-track {
+      /*background: linear-gradient(90deg, #f5eddf, #e8dac3);
+      border: 1px solid #d7c5a6;*/
+      background: linear-gradient(90deg, #f0f0f0, #e4e4e4);
+      border: 1px solid #cccccc;
+      border-radius: 8px;
+    }
+
+    *::-webkit-scrollbar-thumb {
+      /*background: linear-gradient(90deg, #b39262, #765236);
+      border: 2px solid #eee4d3;*/
+      background: linear-gradient(90deg, #8c8c8c, #535353);
+      border: 2px solid #f0f0f0;
+      border-radius: 8px;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+      /*background: linear-gradient(90deg, #c19f6d, #654329);*/
+      background: linear-gradient(90deg, #9e9e9e, #424242);
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body {
+      background-color: #eee5d5;
+      background-image: radial-gradient(ellipse at 16% 12%, #fff9e9 0, transparent 35%),
+                        radial-gradient(ellipse at 90% 82%, #e4d5be 0, transparent 36%),
+                        repeating-linear-gradient(135deg, #6f472508 0, #6f472508 1px, transparent 1px, transparent 5px);
+      
+      /* Esto hace que el fondo se quede estático y cubra toda la ventana sin cortes al hacer scroll */
+      background-attachment: fixed;
+      background-size: cover;
+      
+      color: var(--ink);
+      font-family: 'Palatino Linotype', Book Antiqua, Georgia, serif;
+      cursor: url('/Images/Cursor32.png') 0 0, default;
+    }
+
+    body > .layout {
+      flex: 1 0 auto;
+    }
+
+    button, input {
+      font: inherit;
+      cursor: url('/Images/Pointer32.png') 0 0, pointer;
+    }
+
+    ::selection {
+      background: #f2d08b;
+      color: #34251b;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid #b88a4c;
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ====================================================================
+       2. CABECERA (.top) Y MARCA
+       ==================================================================== */
+    .top {
+      position: relative;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 82px;
+      padding: 16px clamp(10px, 2vw, 28px);
+      color: #f7eddb;
+      background-color: #38251a;
+      background-image: linear-gradient(90deg, rgba(34, 20, 13, .28), rgba(34, 20, 13, .48)), url('/Images/TexturaCuero.jpg');
+      background-position: center, center 47%;
+      background-size: cover, cover;
+      background-repeat: no-repeat;
+      border-bottom: 3px double #b9935b;
+      box-shadow: 0 5px 20px #28180f44;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: inherit;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    .album-mark {
+      display: block;
+      width: 136px;
+      height: 100px;
+      object-fit: contain;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 3px 5px #1c100a55);
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-family: 'Edwardian Script ITC', 'Edwardian Script', 'Segoe Script', 'Palatino Linotype', Georgia, serif;
+      font-size: clamp(38px, 4.2vw, 52px);
+      font-weight: 400;
+      color: #fff1d8;
+    }
+
+    .brand small {
+      font-family: 'Edwardian Script ITC', 'Edwardian Script', 'Segoe Script', 'Palatino Linotype', Georgia, serif;
+      font-size: clamp(24px, 2.5vw, 31px);
+      font-weight: 400;
+      color: #f0dfc3;
+    }
+
+    .topright {
+      margin-left: auto;
+      color: #dfceb0;
+      font-family: 'Palatino Linotype', Book Antiqua, Georgia, serif;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mobile-access {
+      display: none;
+      color: #f1d39b;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .mobile-access:hover {
+      text-decoration: underline;
+    }
+
+    /* ====================================================================
+       3. CONTENEDOR PRINCIPAL (.layout) Y PANEL BUSCADOR (.hero)
+       ==================================================================== */
+    .layout {
+      max-width: none;
+      width: 100%;
+      margin: auto;
+      padding: 28px clamp(8px, 1.15vw, 18px) 10px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero {
+      position: relative;
+      display: block;
+      padding: 14px;
+      margin: -25px -15px 15px -15px;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #f8f2e6;
+      background-image: url('/Images/TexturaMarmol.jpg');
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      border: 1px solid #c0bfbe;
+      box-shadow: inset 0 0 0 4px rgba(255, 253, 250, 0.9), 
+                  inset 0 0 0 5px #e5dccb, 
+                  0 8px 20px #432a1812;
+    }
+
+    .hero h1 {
+      font-family: 'Palatino Linotype', Book Antiqua, Georgia, serif;
+      color: #492f1e;
+      font-size: 40px;
+      font-weight: 500;
+      margin: 4px 0;
+      letter-spacing: .01em;
+    }
+
+    .hero p {
+      color: #7d6b58;
+      margin: 0;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      color: #986e37;
+      font-family: 'Palatino Linotype', Book Antiqua, Georgia, serif;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    /* ====================================================================
+       4. CONTROLES DE BÚSQUEDA Y BOTONES SUPERIORES
+       ==================================================================== */
+    .controls {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      margin: 0;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+      font-family: 'Palatino Linotype', Book Antiqua, Georgia, serif;
+    }
+
+    .controls .search {
+      flex: 1 1 360px;
+      min-width: 220px;
+      position: relative;
+    }
+
+    .controls .search span {
+      position: absolute;
+      left: 14px;
+      top: 9px;
+      color: #829087;
+    }
+
+    .controls .search input {
+      width: 100%;
+      min-height: 28px;
+      margin-left: 6px;
+    }
+    
+    label.density-control{
+      cursor: url('/Images/Cursor32.png') 0 0, pointer !important;
+    }
+
+    .hero select,
+    .hero input,
+    .hero input[type="text"],
+    .hero input[type="search"],
+    .hero button {
+      background: rgba(230, 230, 230, 0.4) !important;     
+      border: 1px solid rgba(180, 180, 180, 0.7) !important;
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      color: #535353 !important;                                                            
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: 13px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero select:hover,
+    .hero input:hover,
+    .hero button:hover {
+      background: rgba(255, 255, 255, 0.6) !important; 
+      border-color: #535353 !important;
+    }
+
+    .hero select:focus,
+    .hero input:focus {
+      outline: none;
+      border-color: #535353 !important;
+      background: rgba(255, 255, 255, 0.75) !important;
+    }
+
+    .search-ornament {
+      flex: 0 0 auto;
+      align-self: center;
+      margin: 0 9px;
+      color: #535353;
+      font: 22px/1 Georgia, serif;
+      text-shadow: 0 1px 1px #fcfcfc;
+      pointer-events: none;
+    }
+
+    .select {
+      cursor: url('/Images/Pointer32.png') 0 0, pointer !important;
+      font-family: 'Palatino Linotype', Book Antiqua, Georgia, serif;
+      font-size: 12px;
+      border: 1px solid #cdbb9d;
+      background: #fbf7ed;
+      color: #493824;
+      padding: 6px 10px !important;
+      min-height: 10px;
+      margin: 0;
+      border-radius: 4px;
+    }
+
+    .year.active {
+      background: #634029;
+      border-color: #9a7142;
+      color: white;
+    }
+
+    .density-control {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #535353;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .density-control select {
+      padding: 10px 10px;
+    }
+
+    .count-pill {
+      /*background: #5b3925;
+      color: #f6e8cb;
+      border: 1px solid #ae8751;*/
+      background: transparent;
+      border-color: #535353;
+      color: #535353;
+      border-radius: 3px;
+      padding: 8px 13px;
+      font-size: 14px;
+      font-weight: bold;
+      font-family: 'Palatino Linotype', Book Antiqua, Georgia, serif;
+      /*box-shadow: inset 0 0 0 2px #535353, inset 0 0 0 3px #e0e0e0;*/
+    }
+
+    /* ====================================================================
+       5. CONTENIDO PRINCIPAL, PAGINACIÓN Y GALERÍA DE TARJETAS
+       ==================================================================== */
+    .content {
+      flex: 1;
+      display: flex; /* Cambiamos grid por flex horizontal */
+      gap: 12px;
+      position: relative;
+      align-items: stretch;
+    }
+
+    /* --- Paginación --- */
+    .pagination {
+      grid-column: 1;
+      grid-row: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 0 0 12px;
+      color: #65472e;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pagination[hidden] {
+      display: none;
+    }
+
+    .pagination button {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 1px solid #c9b58f;
+      border-radius: 4px;
+      background: #f6eddf;
+      color: #65472e;
+      font-size: 21px;
+      line-height: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pagination button:not(:disabled):hover {
+      background: #ead9b9;
+    }
+
+    .pagination button:disabled {
+      opacity: .45;
+      cursor: url('/Images/Cursor32.png') 0 0, default;
+    }
+
+    .pagination button img {
+      display: block;
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .pagination button .arrow-left {
+      transform: rotate(90deg);
+    }
+
+    .pagination button .arrow-right {
+      transform: rotate(270deg); /* o -90deg */
+    }
+
+    /* --- Galería y cuadrícula de vídeos --- */
+    .gallery {
+      grid-column: 1;
+      grid-row: 2;
+      display: grid;
+      grid-template-columns: minmax(0, var(--h-share, 1fr)) minmax(0, var(--v-share, 1fr));
+      gap: 18px;
+      align-content: start;
+    }
+
+    .gallery-column {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery.single .orientation-section,
+    .gallery.single > .video-grid {
+      grid-column: 1/-1;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 17px;
+    }
+
+    /* --- Tarjeta individual (.card) --- */
+    .card {
+      position: relative;
+      overflow: hidden;
+      padding: 5px;
+      background-color: #f0e5d1;
+      background-image: url('/Images/TexturaPapel.jpg');
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      border: 1px solid #bfa77d;
+      border-radius: 4px;
+      box-shadow: 0 6px 15px #432a1819, inset 0 0 0 1px #fffaf0;
+      transition: transform .2s, box-shadow .2s;
+      cursor: url('/Images/Pointer32.png') 0 0, pointer;
+    }
+
+    .card:after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 1px solid #d8c6a5;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-4px) rotate(-.25deg);
+      box-shadow: 0 13px 24px #432a182c;
+    }
+
+    .thumb {
+      width: 100%;
+      aspect-ratio: 16/10;
+      background-color: #2c1a0e;
+      background-image: url('/Images/TexturaCuero.jpg');
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      border: 1px solid #d4c19e;
+      position: relative;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #30251c;
+      background-image: url('/Images/TexturaCuero.jpg');
+    }
+
+    .thumb .fallback {
+      font-size: 34px;
+      opacity: .65;
+    }
+
+    .play {
+      position: absolute;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      background: #3f291ebd;
+      border: 1px solid #dfc18a;
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .badge {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      background: #4e3422dd;
+      color: #fff;
+      border: 1px solid #c5a16b;
+      border-radius: 2px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-family: 'Palatino Linotype', Book Antiqua, Georgia, serif;
+      min-width: 42px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .thumb .heart, .thumb .heart.on {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 38px;
+      height: 38px;
+      padding: 1px;
+      display: grid;
+      place-items: center;
+      border: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .thumb .heart img {
+      display: block;
+      width: 75%;
+      height: 75%;
+      object-fit: contain;
+      filter: brightness(1.22) drop-shadow(0 0 1.5px #fff0d1) !important;
+      background: transparent !important;
+    }
+
+    .cardbody {
+      padding: 8px 9px 9px;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      margin-bottom: 2px;
+    }
+
+    .card-meta .date {
+      font-size: 12px;
+      color: #987344;
+      font-family: 'Palatino Linotype', Book Antiqua, Georgia, serif;
+      font-weight: bold;
+      letter-spacing: .1em;
+      white-space: nowrap;
+    }
+
+    .card-meta .size {
+      flex: 0 0 auto;
+      color: #82705c;
+      font-family: 'Palatino Linotype', Book Antiqua, Georgia, serif;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+      height: 24px;
+    }
+
+    .title-row .title {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      color: #422f20;
+      font-weight: 650;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .edit-title {
+      flex: 0 0 21px;
+      width: 21px;
+      height: 21px;
+      padding: 0;
+      border: 0;
+      border-radius: 3px;
+      background: transparent;
+      color: #77552e;
+      font-size: 13px;
+      line-height: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: .62;
+    }
+
+    .edit-title:hover, .edit-title:focus-visible {
+      opacity: 1;
+      background: #ead9b9;
+      outline: 1px solid #c8aa78;
+    }
+
+    .edit-title img {
+      display: block;
+      width: 15px;
+      height: 15px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .edit-title:hover,
+    .edit-title:focus-visible {
+      opacity: 1;
+      background: #ead9b9;
+      outline: 1px solid #c8aa78;
+    }
+
+    .tagline {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+      height: 22px;
+      margin-top: 4px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .tagline .tag, .video-label-chip {
+      display: block;
+      flex: 0 1 calc((100% - 12px)/4);
+      min-width: 0;
+      max-width: calc((100% - 12px)/4);
+      margin: 0;
+      padding: 2px 5px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 10px;
+      line-height: 14px;
+      background: rgba(238, 226, 203, 0.65);
+      border: 1px solid rgba(221, 199, 161, 0.65);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      color: #6b4b26;
+      border-radius: 2px;
+      font-family: 'Palatino Linotype', Book Antiqua, Georgia, serif;
+    }
+
+    .tagline .tag:not(.tag-more) {
+      flex: 0 1 auto;
+      max-width: 100%;
+    }
+
+    .tagline .tag-more {
+      flex: 0 0 22px;
+      max-width: 22px;
+      text-align: center;
+      padding-left: 2px;
+      padding-right: 2px;
+      background: rgba(230, 216, 190, 0.75);
+    }
+
+    /* ====================================================================
+       6. PANEL DE FILTROS (.side, .filters, .facet, .content-filter, etc.)
+       ==================================================================== */
+    .side,
+    .filters {
+      position: sticky;
+      top: 12px;
+      margin-top: -16px;
+      transform: translateX(15px);
+      width: 290px;
+      flex-shrink: 0; /* Evita que la galería aplaste el ancho del panel */
+      
+      /* Se estira como mínimo hasta tocar el footer de cuero */
+      min-height: calc(100vh - 210px);
+      max-height: calc(100vh - 24px);
+      
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background-color: #f8f2e6;
+      background-image: url('/Images/TexturaMarmol.jpg');
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      border: 1px solid #c0bfbe;
+      border-radius: 16px;
+      padding: 19px;
+      box-shadow: inset 0 0 0 4px rgba(255, 253, 250, 0.9), 
+                  inset 0 0 0 5px #e5dccb, 
+                  0 8px 20px #432a1812;
+      overflow-y: auto;
+    }
+
+    .side h3,
+    .filters h3 {
+      font-family: 'Palatino Linotype', Book Antiqua, Georgia, serif;
+      font-weight: 500;
+      font-size: 23px;
+      margin: 2px 0 5px;
+      color: #492f1e;
+    }
+
+    .filterhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-actions {
+      display: flex;
+      gap: 5px;
+    }
+
+    .icon-button {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: 1px solid #bcbcbc;/*#d4bd96;*/
+      border-radius: 9px;
+      background: #e6e6e6;
+      color: #535353;/*#664424;*/
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 0;
+      box-sizing: border-box;
+      vertical-align: middle;
+    }
+
+    .icon-button:hover, .clear:hover {
+      background: #d8d8d8;/*#e6d2af;*/
+    }
+
+    .icon-button img {
+      display: block;
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      filter: drop-shadow(0 1px 1px #fff5df);
+      pointer-events: none;
+    }
+
+    .clear {
+      border: 0;
+      background: #e6e6e6;
+      color: #535353;
+      border-color: #bcbcbc;
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+
+    .favorite-filter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 0;
+      padding: 0;
+    }
+
+    .favorite-filter img {
+      display: block;
+      margin: auto;
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      filter: drop-shadow(0 1px 1px #fff5df);
+      pointer-events: none;
+    }
+
+    .favorite-filter.active {
+      background: #dfc99f;
+      border-color: #a8844c;
+      box-shadow: inset 0 0 0 1px #fbf3e4;
+    }
+
+    /* --- Botón móvil (oculto en escritorio) --- */
+    .mobile-filter-toggle,
+    #mobileFiltersHost {
+      display: none;
+    }
+
+    /* --- Lista desplegable de facetas --- */
+    #facets {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      /*max-height: 55vh;
+      overflow-y: auto;
+      padding-right: 2px;*/
+    }
+
+    .facet {
+      margin: 0;
+      padding: 9px 10px;
+      /*background: rgba(246, 237, 223, 0.3);
+      border: 1px solid rgba(223, 207, 178, 0.8);*/
+      background: rgba(230, 230, 230, 0.4);
+      border: 1px solid rgba(180, 180, 180, 0.7);
+      border-radius: 5px;
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.7);
+    }
+
+    .facet summary {
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: url('/Images/Pointer32.png') 0 0, pointer;
+      font-weight: 650;
+      font-family: 'Palatino Linotype', Book Antiqua, Georgia, serif;
+      color: #535353;/*#594633;*/
+    }
+
+    .facet summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .facet summary:after {
+      content: '';
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      background: url('/Images/Dropdown.png?v=20261018a') no-repeat center center;
+      background-size: contain;
+      transform: rotate(0deg);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+
+    .facet[open] summary:after {
+      transform: rotate(180deg);
+    }
+
+    .facet[open] .facet-options {
+      margin-top: 7px;
+      padding-top: 8px;
+      border-top: 1px solid #535353;/*#d6c3a0;*/
+    }
+
+    .facet-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .facet-icon {
+      display: block;
+      width: 52px;
+      height: 29px;
+      object-fit: contain;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 1px 1px #8f7044);
+    }
+
+    .facet-options {
+      padding-top: 9px;
+      max-height: 220px;
+      overflow: auto;
+    }
+
+    .facet-option {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 4px 2px;
+      font-size: 13px;
+      color: #594633;
+      font-family: 'Palatino Linotype', Book Antiqua, Georgia, serif;
+      cursor: url('/Images/Pointer32.png') 0 0, pointer;
+    }
+
+    .facet-option input {
+      accent-color: #535353;/*#76502e;*/
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      flex: 0 0 auto;
+    }
+
+    .facet-option span:nth-child(2) {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .facet-count {
+      flex: 0 0 30px;
+      margin: 0 12px 0 3px;
+      padding: 1px 4px;
+      border: 1px solid #bcbcbc;
+      border-radius: 10px;
+      background: #e6e6e6;
+      color: #535353;/*#5e3e25;*/
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .facet-toggle-all {
+      display: block;
+      margin: 2px 0 5px;
+      padding: 3px 0;
+      border: 0;
+      background: transparent;
+      color: #535353;/*var(--green);*/
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* --- Bloque de Filtro de Contenido --- */
+    .content-filter {
+      margin: 0;
+      padding: 10px;
+      /*background: rgba(246, 237, 223, 0.3);
+      border: 1px solid rgba(223, 207, 178, 0.8);*/
+      background: rgba(230, 230, 230, 0.4);
+      border: 1px solid rgba(180, 180, 180, 0.7);
+      border-radius: 5px;
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.7);
+      flex-shrink: 0;
+    }
+
+    .content-filter summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: url('/Images/Pointer32.png') 0 0, pointer;
+    }
+
+    .content-filter summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .content-filter summary:after {
+      content: '';
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      background: url('/Images/Dropdown.png?v=20261018a') no-repeat center center;
+      background-size: contain;
+      transform: rotate(0deg);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+
+    .content-filter[open] summary:after {
+      transform: rotate(180deg);
+    }
+
+    .content-filter h4 {
+      margin: 0;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      position: relative;
+      font-family: 'Palatino Linotype', Book Antiqua, Georgia, serif;
+      color: #535353;/*#594633;*/
+    }
+
+    .content-filter[open] #contentButtons {
+      margin-top: 8px;
+      padding-top: 9px;
+      border-top: 1px solid #d6c3a0;
+    }
+
+    .content-chip {
+      border: 1px solid rgba(180, 180, 180, 0.7);
+      background: rgba(230, 230, 230, 0.4);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      color: #535353;
+      border-radius: 3px;
+      padding: 5px 9px;
+      margin: 0 5px 6px 0;
+      font-size: 12px;
+    }
+
+    .content-chip span {
+      color: #888888;
+      font-size: 10px;
+    }
+
+    .content-chip.active {
+      background: #535353;
+      border-color: #535353;
+      color: #ffffff;
+    }
+
+    .content-chip.active span {
+      color: #e0e0e0;
+    }
+
+    .filters .filter-applied-leaf {
+      display: none;
+      position: absolute;
+      left: -7px;
+      color: #535353;
+      font-family: 'Palatino Linotype', Book Antiqua, Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1;
+      margin: 0;
+      text-shadow: 0 1px 0 #b4b4b4;
+      transform-origin: center;
+    }
+
+    .filters .facet.has-applied-filter .filter-applied-leaf,
+    .filters .content-filter.has-applied-filter .filter-applied-leaf {
+      display: inline-block;
+    }
+
+    .filter {
+      border: 1px solid #cdbb9d;
+      background: #fbf7ed;
+      color: #493824;
+      padding: 6px 10px !important;
+      min-height: 10px;
+      margin: 0;
+      border-radius: 4px;
+    }
+
+    .filter.active {
+      background: #634029;
+      border-color: #9a7142;
+      color: white;
+    }
+
+    /* ====================================================================
+       7. MODAL REPRODUCTOR Y DETALLES DEL VÍDEO
+       ==================================================================== */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: #21160ed9;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 5;
+      backdrop-filter: blur(3px);
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .dialog {
+      background-color: #f0e5d1;
+      background-image: url('/Images/TexturaPapel.jpg');
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      border-radius: 18px;
+      max-width: 1320px;
+      width: 100%;
+      max-height: 94vh;
+      overflow: hidden;
+      padding: 22px;
+      box-shadow: 0 24px 90px #0008, inset 0 0 0 2px #f8f0e2, inset 0 0 0 3px #dfcaa5;
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr);
+      grid-template-rows: auto minmax(0, 1fr);
+      column-gap: 20px;
+      row-gap: 12px;
+      position: relative;
+    }
+
+    /* --- Cabecera del modal --- */
+    .dialoghead {
+      grid-column: 1/-1;
+      min-width: 0;
+      padding: 14px 16px 16px;
+      border: 1px solid #7d5839;
+      margin: -22px -22px 14px -22px;
+      border-top-left-radius: 18px; 
+      border-top-right-radius: 18px;
+      background-color: #38251a;
+      background-image: linear-gradient(90deg, rgba(34, 20, 13, .24), rgba(34, 20, 13, .48)), url('/Images/TexturaCuero.jpg');
+      background-position: center, center 47%;
+      background-size: cover, cover;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 auto;
+      max-width: calc(100% - 50px);
+    }
+
+    .dialoghead h2 {
+      font-family: 'Edwardian Script ITC', 'Edwardian Script', 'Segoe Script', 'Palatino Linotype', Georgia, serif;
+      font-size: clamp(32px, 3.8vw, 42px);
+      font-weight: 400;
+      color: #fff1d8;
+      text-shadow: 0 2px 4px #170d08b8;
+      margin: 0;
+      flex: 0 1 auto;
+      min-width: 0;
+      overflow: visible;
+      white-space: normal;
+    }
+
+    .title-edit {
+      flex: 0 0 20px;
+      width: 20px;
+      height: 20px;
+      margin-top: 5px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #f1dfbf;
+      display: grid;
+      place-items: center;
+      border-radius: 2px;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .title-edit:hover, .title-edit:focus-visible {
+      outline: 1px solid #f2d08b;
+      outline-offset: 2px;
+      background: #5a3b27;
+    }
+
+    .title-pencil {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 0;
+      vertical-align: middle;
+      transform-origin: center;
+    }
+
+    .title-pencil img {
+      display: block;
+      width: 18px;   /* ajusta a 16px-20px según el tamaño de tu título */
+      height: 18px;
+      object-fit: contain;
+      filter: drop-shadow(0 1px 1px #fff5df);
+      pointer-events: none;
+    }
+
+    .close {
+      flex: 0 0 48px !important;
+      width: 48px !important;
+      height: 48px !important;
+      padding: 3px !important;
+      display: grid !important;
+      place-items: center !important;
+      overflow: hidden !important;
+      border: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      cursor: url('/Images/Pointer32.png') 0 0, pointer !important;
+    }
+
+    /* Forzamos el tamaño máximo y absoluto de la imagen de cerrar */
+    .close img {
+      display: block !important;
+      width: 32px !important;  /* Forzamos un tamaño pequeño en píxeles fijos */
+      height: 32px !important;
+      max-width: 32px !important;
+      max-height: 32px !important;
+      object-fit: contain !important;
+      filter: brightness(1.22) drop-shadow(0 0 1.5px #fff0d1) !important;
+      transition: filter 0.3s ease, transform 0.3s ease !important;
+    }
+
+    .close:hover img {
+      filter: brightness(1.5) drop-shadow(0 0 6px rgba(242, 208, 139, 0.6)) !important;
+      transform: scale(1.1) !important;
+    }
+
+    /* --- Contenedor de vídeo --- */
+    .player-wrap {
+      position: relative;
+      grid-column: 1;
+      grid-row: 2;
+      align-self: stretch;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .player,
+    .player-wrap video {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: calc(94vh - 150px);
+      min-height: 0;
+      aspect-ratio: 16/9;
+      object-fit: contain;
+      display: block;
+      margin: 0;
+      background-color: #2c1a0e;
+      background-image: url('/Images/TexturaCuero.jpg') !important;
+      background-position: center;
+      background-size: cover !important;
+      background-repeat: no-repeat;
+      border: 5px solid #3d291d;
+      border-radius: 3px;
+      box-shadow: 0 5px 16px #39271835;
+    }
+
+    .player-wrap video::-webkit-media-controls-current-time-display,
+    .player-wrap video::-webkit-media-controls-time-remaining-display {
+      color: #f2d08b !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+      font-family: inherit;
+    }
+
+    .player-wrap video::-webkit-media-controls-timeline,
+    .player-wrap video::-webkit-media-controls-timeline-container {
+      cursor: url('/Images/Pointer32.png') 0 0, pointer !important;
+    }
+
+    .player-wrap video::-webkit-media-controls-play-button,
+    .player-wrap video::-webkit-media-controls-mute-button,
+    .player-wrap video::-webkit-media-controls-fullscreen-button,
+    .player-wrap video::-webkit-media-controls-volume-slider {
+      filter: sepia(0.6) hue-rotate(-10deg) saturate(1.8) brightness(1.05);
+      cursor: url('/Images/Pointer32.png') 0 0, pointer !important;
+    }
+
+    /* ==========================================
+       EFECTOS PARA LOS BOTONES DE ACCIÓN (Favorito y Eliminar)
+       ========================================== */
+
+    /* 1. Estilo base de los botones contenedores */
+    button.favorite-detail, 
+    .favorite-detail,
+    button.delete-detail, 
+    .delete-detail,
+    button.close,
+    .close {
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+      cursor: url('/Images/Pointer32.png') 0 0, pointer !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      transition: transform 0.3s ease !important;
+    }
+
+    /* 2. Estilo base de las imágenes interiores */
+    button.favorite-detail img, 
+    .favorite-detail img,
+    button.delete-detail img, 
+    .delete-detail img,
+    button.close img,
+    .close img {
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain !important;
+      filter: brightness(1.22) drop-shadow(0 0 1.5px #fff0d1) !important;
+      transition: filter 0.3s ease, transform 0.3s ease !important;
+    }
+
+    /* 3. Efecto Hover: Brillo, halo de luz y zoom al pasar el ratón */
+    button.favorite-detail:hover img, 
+    .favorite-detail:hover img,
+    button.delete-detail:hover img, 
+    .delete-detail:hover img,
+    button.close:hover img,
+    .close:hover img {
+      filter: brightness(1.5) drop-shadow(0 0 6px rgba(242, 208, 139, 0.9)) !important;
+      transform: scale(1.1) !important;
+    }
+
+    .technical-strip {
+      flex: 0 0 auto;
+      align-self: center;
+      min-height: 24px;
+      padding: 5px 12px;
+      border: 1px solid rgba(221, 201, 167, 0.7);
+      border-radius: 4px;
+      background: rgba(248, 240, 226, 0.58);
+      color: #65472e;
+      text-align: center;
+      font-size: 11px;
+      font-family: 'Palatino Linotype', Book Antiqua, Georgia, serif;
+      overflow-wrap: anywhere;
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      box-shadow: 0 1px 3px rgba(45, 27, 14, 0.06);
+    }
+
+    .modal-actions {
+      display: contents;
+    }
+
+    .favorite-detail {
+      position: absolute;
+      z-index: 3;
+      top: 12px;
+      left: 12px;
+      width: 48px;
+      height: 48px;
+      padding: 1px;
+      border: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    .favorite-detail img {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      filter: brightness(1.22) drop-shadow(0 0 1.5px #fff0d1) !important;
+    }
+
+    .delete-detail {
+      position: absolute;
+      z-index: 3;
+      top: 12px;
+      right: 12px;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    .delete-detail img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+    }
+
+    /* --- Columna derecha del modal (Información y etiquetas) --- */
+    .video-info {
+      grid-column: 2;
+      grid-row: 2;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      height: auto;
+      overflow: auto;
+      padding: 1px 3px 1px 0;
+      gap: 9px;
+    }
+
+    #details {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      max-width: 100%;
+      height: 32px !important;
+      padding: 2px 12px !important;
+      margin: 10 !important;
+      border-radius: 4px;
+      font-family: 'Palatino Linotype', Book Antiqua, Georgia, serif;
+      font-size: 14px;
+      line-height: 1 !important;
+      background: rgba(239, 227, 206, 0);
+      border: 1px solid rgba(223, 204, 176, 0.7);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      box-shadow: 0 1px 3px rgba(45, 27, 14, 0.05);
+    }
+
+    .date-detail {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      line-height: 1.2;
+      margin-right: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #4e3422;
+    }
+
+    .detail-calendar {
+      display: inline-block;
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      vertical-align: middle;
+      filter: drop-shadow(0 1px 1px #8f7044);
+    }
+
+    .video-categories {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin: 0;
+    }
+
+    .video-category {
+      border-radius: 4px;
+      padding: 7px 9px;
+      color: #705b42;
+      background: rgba(239, 227, 206, 0.2);
+      border: 1px solid rgba(223, 204, 176, 0.7);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      box-shadow: 0 1px 3px rgba(45, 27, 14, 0.05);
+    }
+
+    .video-category strong {
+      display: block;
+      color: #896b40;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-bottom: 2px;
+    }
+
+    .video-category span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin: 3px 5px 0 0;
+      font-size: 14px;
+    }
+
+    .remove-label {
+      border: 0;
+      border-radius: 50%;
+      background: #e8ece7;
+      color: #53675b;
+      padding: 0 5px;
+      line-height: 17px;
+      font-size: 13px;
+      cursor: url('/Images/Pointer32.png') 0 0, pointer;
+    }
+
+    .edit-fields {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      width: 50%;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 8px 10px;
+      font-size: 12px;
+      background: rgba(239, 227, 206, 0.2);
+      border: 1px solid rgba(85, 55, 32, 0.2);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      color: #fff0d3;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    .edit-fields input {
+      width: 100%;
+      min-width: 0;
+      background: rgba(255, 250, 240, 0.3);
+      border: 1px solid rgba(212, 193, 160, 0.7);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      color: #493824;
+      border-radius: 3px;
+      padding: 8px 9px;
+      font-family: 'Palatino Linotype', Book Antiqua, Georgia, serif;
+      font-size: 12px;
+    }
+
+    .edit-fields input:focus {
+      background: rgba(255, 255, 255, 0.85);
+      outline: 1px solid #b88a4c;
+    }
+
+    .save-tags{
+      padding: 8px 10px;
+      font-size: 12px;
+      border: 1px solid rgba(85, 55, 32, 0.6);
+      background-image: url('/Images/TexturaCuero.jpg');
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      color: #fff0d3;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    /* ====================================================================
+       8. MODAL DE TAXONOMÍA Y NOTIFICACIONES (TOAST)
+       ==================================================================== */
+    .taxonomy-dialog {
+      max-width: 900px;
+      max-height: 88vh;
+      display: block;
+      overflow-y: auto;
+    }
+
+    .manager-intro {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 12px 0 16px;
+    }
+
+    .tax-category {
+      border-top: 1px solid var(--line);
+      padding: 11px 0;
+    }
+
+    .tax-category > summary {
+      font-weight: 700;
+      cursor: url('/Images/Pointer32.png') 0 0, pointer;
+    }
+
+    .tax-help {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 5px 0 10px;
+    }
+
+    .tax-list {
+      max-height: 230px;
+      overflow: auto;
+    }
+
+    .tax-row {
+      display: grid;
+      grid-template-columns: 34px minmax(100px, 1fr) auto auto auto;
+      gap: 6px;
+      align-items: center;
+      padding: 4px 0;
+    }
+
+    .tax-row input, .tax-add input {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 9px;
+    }
+
+    .tax-count {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .tax-action {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--green);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .tax-add {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tax-add input {
+      flex: 1;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #48301f;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 3px;
+      border: 1px solid #c09b5d;
+      display: none;
+      z-index: 9;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    /* --- Modal QR Móvil --- */
+    .qr-dialog {
+      display: flex;
+      flex-direction: column;
+      max-width: 380px;
+      width: 90%;
+      padding: 22px;
+      box-sizing: border-box;
+      grid-template-columns: none;
+      grid-template-rows: none;
+    }
+
+    .qr-dialog .dialoghead {
+      margin: -22px -22px 16px -22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .qr-dialog .dialoghead h2 {
+      margin: 0;
+      font-size: clamp(28px, 3.2vw, 36px);
+      color: #fff1d8;
+    }
+
+    .qr-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      padding: 6px 6px 12px;
+    }
+
+    .qr-card {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid #c8a873;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15), inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+      display: inline-flex;
+    }
+
+    .qr-image {
+      display: block;
+      width: 220px;
+      height: 220px;
+      object-fit: contain;
+    }
+
+    .qr-desc {
+      margin: 0;
+      font-family: 'Palatino Linotype', Book Antiqua, Georgia, serif;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #553e28;
+    }
+
+    /* ====================================================================
+       9. PIE DE PÁGINA (.leather-footer)
+       ==================================================================== */
+    .leather-footer {
+      flex-shrink: 0;
+      height: 78px;
+      margin-top: 8px;
+      border-top: 2px solid #c8a873;
+      border-bottom: 5px double #c8a873;
+      background-color: #38251a;
+      background-image: linear-gradient(90deg, rgba(34, 20, 13, .24), rgba(34, 20, 13, .48)), url('/Images/TexturaCuero.jpg');
+      background-position: center;
+      background-size: cover;
+      box-shadow: inset 0 2px 7px #140b06a8, inset 0 -2px 7px #140b06a8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(16px, 2.5vw, 36px);
+      box-sizing: border-box;
+    }
+
+    .footer-phone-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      padding: 4px;
+      border: 1px solid #c8a873;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(251, 247, 237, 0.2), rgba(200, 168, 115, 0.1));
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      cursor: url('/Images/Pointer32.png') 0 0, pointer;
+      transition: all 0.2s ease;
+    }
+
+    .footer-phone-btn:hover {
+      background: linear-gradient(135deg, rgba(251, 247, 237, 0.35), rgba(200, 168, 115, 0.25));
+      border-color: #e5cb9b;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .footer-phone-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    .footer-phone-icon {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      filter: drop-shadow(0 1px 2px rgba(255, 240, 210, 0.3));
+    }
+
+    .footer-signature {
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-pi-signature {
+      height: 46px;
+      width: auto;
+      max-width: 90px;
+      object-fit: contain;
+      filter: drop-shadow(0 1px 1px rgba(255, 245, 220, 0.25));
+      opacity: 0.9;
+      user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
+    }
+
+    /* ====================================================================
+       10. ESTILOS VERSIÓN MÓVIL (RESPONSIVE)
+       ==================================================================== */
+    @media (max-width: 850px) {
+      /* --- 10.1 Cabecera y Marca --- */
+      .top {
+        min-height: 60px;
+        padding: 10px 14px;
+      }
+
+      .brand {
+        gap: 12px;
+      }
+
+      .album-mark {
+        width: 70px;
+        height: 52px;
+        flex: 0 0 auto;
+      }
+
+      .brand-copy {
+        gap: 0;
+        line-height: 1.1;
+      }
+
+      .brand-title {
+        font-size: 24px;
+        line-height: 1.1;
+      }
+
+      .brand small {
+        font-size: 13px;
+        line-height: 1.1;
+      }
+
+      .topright {
+        display: none;
+      }
+
+      /* --- 10.2 Panel buscador y Controles (.hero) --- */
+      .layout {
+        padding-left: 10px;
+        padding-right: 10px;
+      }
+
+      .hero {
+        align-items: start;
+        gap: 12px;
+        flex-direction: column;
+        padding: 14px;
+        margin-left: 0;
+        margin-right: 0;
+      }
+
+      .controls {
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+      }
+
+      .search {
+        flex-basis: 100%;
+        width: 100%;
+      }
+
+      /* Ocultar adorno en versión móvil */
+      .search-ornament {
+        display: none !important;
+      }
+
+      /* Ocultar en versión móvil: Vídeos por fila, Vídeos por página y contador */
+      label[for="cardColumns"],
+      label[for="pageSize"],
+      #count,
+      .count-pill {
+        display: none !important;
+      }
+
+      /* --- 10.3 Botón y Panel de Filtros Móvil --- */
+      .mobile-filter-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 36px;
+        padding: 6px 14px;
+        border: 1px solid #bcbcbc;
+        border-radius: 6px;
+        background: rgba(230, 230, 230, 0.6);
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+        color: #493824;
+        font-family: 'Palatino Linotype', Book Antiqua, Georgia, serif;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: url('/Images/Pointer32.png') 0 0, pointer;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+        transition: all 0.2s ease;
+      }
+
+      .mobile-filter-toggle:hover,
+      .mobile-filter-toggle.active {
+        background: #dfc99f;
+        border-color: #a8844c;
+        color: #3e2615;
+      }
+
+      #mobileFiltersHost {
+        display: block;
+        width: 100%;
+      }
+
+      #mobileFiltersHost .filters.mobile-collapsed {
+        display: none !important;
+      }
+
+      #mobileFiltersHost .filters:not(.mobile-collapsed) {
+        display: flex;
+        flex-direction: column;
+        width: 100% !important;
+        min-height: auto;
+        max-height: 60vh;
+        max-height: 60svh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        position: static;
+        transform: none !important;
+        margin-top: 10px;
+        padding: 14px;
+        box-sizing: border-box;
+      }
+
+      .filters .filterhead,
+      .filterhead {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: nowrap;
+        padding: 2px 0 8px;
+        background: transparent !important;
+      }
+
+      .filters .filterhead h3,
+      .filterhead h3 {
+        margin: 2px 0 5px;
+        background: transparent !important;
+      }
+
+      .favorite-filter {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        line-height: 0 !important;
+        padding: 0 !important;
+      }
+
+      .favorite-filter img {
+        display: block !important;
+        margin: auto !important;
+        width: 22px !important;
+        height: 22px !important;
+        object-fit: contain !important;
+      }
+
+      /* --- 10.4 Galería y Miniaturas (.card) --- */
+      .content {
+        grid-template-columns: 1fr;
+        display: block !important;
+        width: 100%;
+        min-width: 0;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr !important;
+      }
+
+      .video-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      }
+
+      /* Miniaturas: no mostrar más de 2 etiquetas en móvil */
+      .tagline .tag:nth-child(n+3) {
+        display: none !important;
+      }
+
+      .tagline .tag {
+        flex: 0 1 calc((100% - 6px) / 2);
+        max-width: calc((100% - 6px) / 2);
+      }
+
+      /* --- 10.5 Pie de página de cuero (.leather-footer) --- */
+      .leather-footer {
+        height: 58px;
+        margin-top: 20px;
+        padding: 0 14px;
+      }
+
+      .footer-phone-btn {
+        width: 38px;
+        height: 38px;
+      }
+
+      .footer-phone-icon {
+        width: 26px;
+        height: 26px;
+      }
+
+      .footer-pi-signature {
+        height: 34px;
+      }
+
+      /* --- 10.6 Modal Reproductor de Vídeo en móvil --- */
+      .modal {
+        padding: 8px !important;
+        align-items: center;
+        box-sizing: border-box;
+      }
+
+      .dialog {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: none !important;
+        grid-template-rows: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 95vh !important;
+        max-height: 95svh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        padding: 12px !important;
+        border-radius: 14px !important;
+        box-sizing: border-box !important;
+        gap: 10px !important;
+      }
+
+      .dialoghead {
+        margin: -12px -12px 0 -12px !important;
+        padding: 8px 12px !important;
+        border-top-left-radius: 14px !important;
+        border-top-right-radius: 14px !important;
+        width: calc(100% + 24px) !important;
+        max-width: none !important;
+        box-sizing: border-box !important;
+        flex-shrink: 0 !important;
+      }
+
+      .modal-title-line {
+        max-width: calc(100% - 42px) !important;
+        gap: 6px !important;
+      }
+
+      .dialoghead h2 {
+        font-size: clamp(18px, 5.2vw, 24px) !important;
+        line-height: 1.15 !important;
+        word-break: break-word !important;
+      }
+
+      .close {
+        flex: 0 0 36px !important;
+        width: 36px !important;
+        height: 36px !important;
+        padding: 2px !important;
+      }
+
+      .close img {
+        width: 24px !important;
+        height: 24px !important;
+        max-width: 24px !important;
+        max-height: 24px !important;
+      }
+
+      .player-wrap {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        flex-shrink: 0 !important;
+        grid-column: auto !important;
+        grid-row: auto !important;
+        position: relative !important;
+        overflow: visible !important;
+      }
+
+      .player,
+      .player-wrap video {
+        width: 100% !important;
+        height: auto !important;
+        max-height: 48vh !important;
+        max-height: 48svh !important;
+        min-height: 180px !important;
+        aspect-ratio: 16/9 !important;
+        object-fit: contain !important;
+        display: block !important;
+        margin: 0 auto !important;
+        border-width: 3px !important;
+        box-sizing: border-box !important;
+      }
+
+      .favorite-detail {
+        top: 6px !important;
+        left: 6px !important;
+        width: 38px !important;
+        height: 38px !important;
+      }
+
+      .favorite-detail img {
+        width: 36px !important;
+        height: 36px !important;
+      }
+
+      .delete-detail {
+        top: 6px !important;
+        right: 6px !important;
+        width: 36px !important;
+        height: 36px !important;
+      }
+
+      .delete-detail img {
+        width: 34px !important;
+        height: 34px !important;
+      }
+
+      .technical-strip {
+        width: 100% !important;
+        box-sizing: border-box !important;
+      }
+
+      .video-info {
+        width: 100% !important;
+        height: auto !important;
+        flex-shrink: 0 !important;
+        grid-column: auto !important;
+        grid-row: auto !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        gap: 8px !important;
+      }
+
+      #details {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        justify-content: center !important;
+      }
+
+      .edit-fields {
+        width: 100% !important;
+        box-sizing: border-box !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img class="album-mark" src="/Images/album-icon.png" alt="">
+      <div class="brand-copy">
+        <span class="brand-title">Album Familiar</span>
+        <small>Pequeños momentos, grandes recuerdos</small>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="hero">
+      <div class="controls">
+        <label class="search">
+          <span>⌕</span>
+          <input id="q" placeholder="Buscar por nombre, etiqueta o persona…">
+        </label>
+        <span class="search-ornament" aria-hidden="true">❧</span>
+        <button id="mobileFilterToggle" class="mobile-filter-toggle" type="button" aria-expanded="false" aria-controls="mobileFiltersHost">
+          <span class="mobile-filter-icon">⚙</span>
+          <span class="mobile-filter-text">Filtros</span>
+        </button>
+        <label class="density-control sort-control" for="sort">
+          Ordenación 
+          <select class="select" id="sort" aria-label="Ordenación">
+            <option value="new">Más recientes</option>
+            <option value="old">Más antiguos</option>
+            <option value="name">Por nombre</option>
+          </select>
+        </label>
+        <label class="density-control" for="cardColumns">
+          Vídeos por fila 
+          <select class="select" id="cardColumns" aria-label="Número de vídeos por fila">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6" selected>6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+          </select>
+        </label>
+        <label class="density-control" for="pageSize">
+          Vídeos por página 
+          <select class="select" id="pageSize" aria-label="Número de vídeos por página">
+            <option value="50" selected>50</option>
+            <option value="100">100</option>
+            <option value="200">200</option>
+          </select>
+        </label>
+        <span id="count" class="count-pill" aria-live="polite">Cargando…</span>
+      </div>
+      <div id="mobileFiltersHost"></div>
+    </section>
+
+    <div class="content">
+      <div class="gallery-column">
+        <nav class="pagination" id="pagination" aria-label="Paginación" hidden>
+          <button type="button" id="pagePrev" class="page-btn" aria-label="Página anterior">
+            <img src="/Images/Dropdown.png?v=20261119a" alt="" class="arrow-left">
+          </button>
+          <span id="pageStatus" aria-live="polite"></span>
+          <button type="button" id="pageNext" class="page-btn" aria-label="Página siguiente">
+            <img src="/Images/Dropdown.png?v=20261119a" alt="" class="arrow-right">
+          </button>
+        </nav>
+        <div class="gallery" id="grid"></div>
+      </div>
+
+      <aside class="side filters">
+        <div class="filterhead">
+          <h3>Filtros</h3>
+          <div class="filter-actions">
+            <button id="favFilter" class="icon-button favorite-filter" type="button" aria-label="Mostrar favoritos" aria-pressed="false"><img src="/Images/EstrellaVacia.png?v=20261018d" alt=""></button>
+            <button id="editTaxonomy" class="icon-button edit-filters" type="button" aria-label="Editar categorías"><img src="/Images/Pluma.png?v=20261018d" alt=""></button>
+            <button id="clearFilters" class="icon-button" type="button" aria-label="Limpiar filtros"><img src="/Images/Reload.png?v=20261119a" alt=""></button>
+          </div>
+        </div>
+        <div id="facets"></div>
+        <details class="content-filter" name="filter-accordion">
+          <summary>
+            <h4>
+              <span class="filter-applied-leaf" title="Filtros aplicados" aria-label="Filtros aplicados">❧</span>
+              <img class="facet-icon" src="/Images/Camara.png?v=20261018a" alt="">
+              <span>Contenido</span>
+            </h4>
+          </summary>
+          <div id="contentButtons"></div>
+        </details>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="leather-footer">
+    <button type="button" id="phoneBtn" class="footer-phone-btn" aria-label="Mostrar código QR para móvil" title="QR">
+      <img src="/Images/Phone.png" alt="Móvil" class="footer-phone-icon">
+    </button>
+    <div class="footer-signature" aria-hidden="true">
+      <img src="/Images/Pi.png" alt="" class="footer-pi-signature">
+    </div>
+  </footer>
+
+  <!-- Modal Reproductor -->
+  <div class="modal" id="modal">
+    <div class="dialog">
+      <div class="dialoghead">
+        <div class="modal-title-line">
+          <h2 id="modalTitle"></h2>
+          <button class="title-edit" id="editModalTitle" type="button" aria-label="Editar título visible">
+            <span class="title-pencil" aria-hidden="true"><img src="/Images/Pluma.png?v=20261018d" alt=""></span>
+          </button>
+        </div>
+        <button class="close" id="close" aria-label="Cerrar">
+          <img src="/Images/Cerrar.png?v=20261018d" alt="">
+        </button>
+      </div>
+      <div class="player-wrap">
+        <video id="player" class="player" controls playsinline></video>
+        <div id="technicalInfo" class="technical-strip"></div>
+        <div class="modal-actions">
+          <button class="icon-action favorite-detail" id="favoriteDetail" type="button">
+            <img alt=""><span class="sr-only"></span>
+          </button>
+          <button class="icon-action delete-detail" id="delete" type="button" aria-label="Eliminar vídeo">
+            <img src="/Images/Papelera.png?v=20261018b" alt="">
+            <span class="sr-only">Eliminar vídeo</span>
+          </button>
+        </div>
+      </div>
+      <section class="video-info">
+        <div class="detailrow" id="details"></div>
+        <div id="videoCategories" class="video-categories"></div>
+        <div class="edit-fields">
+          <input id="people" placeholder="(Personas)">
+          <input id="placesInput" placeholder="(Lugar)">
+          <input id="tags" placeholder="(Otras Etiquetas)">
+          <button class="save-tags" id="save">Etiquetar</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Modal Taxonomía -->
+  <div class="modal" id="taxonomyModal">
+    <div class="dialog taxonomy-dialog">
+      <div class="dialoghead">
+        <div>
+          <div class="eyebrow">Personaliza el panel</div>
+          <h2>Editar elementos de las categorías</h2>
+        </div>
+        <button class="close" id="taxonomyClose">×</button>
+      </div>
+      <p class="manager-intro">Cambia el nombre que aparece en los filtros u oculta valores. Esto no cambia ni borra los archivos. Las fechas y carpetas proceden del nombre y la ubicación de cada vídeo.</p>
+      <div id="taxonomyEditor"></div>
+    </div>
+  </div>
+
+  <!-- Modal QR Phone -->
+  <div class="modal" id="qrModal">
+    <div class="dialog qr-dialog">
+      <div class="dialoghead">
+        <div class="modal-title-line">
+          <h2>QR</h2>
+        </div>
+        <button class="close" id="qrClose" aria-label="Cerrar">
+          <img src="/Images/Cerrar.png?v=20261018d" alt="">
+        </button>
+      </div>
+      <div class="qr-body">
+        <div class="qr-card">
+          <img class="qr-image" src="/Images/QR.png" alt="Código QR">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Modo TV: si la URL contiene ?tv=1, se activa un estilo más grande y cómodo para ver a distancia.
+    if (new URLSearchParams(window.location.search).get("tv") === "1") {
+      document.body.classList.add("tv-mode");
+    }
+    // Cerrar los modales con la tecla Escape
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        const modal = document.getElementById('modal');
+        if (modal && modal.classList.contains('show')) {
+          modal.classList.remove('show');
+          const player = document.getElementById('player');
+          if (player) {
+            player.pause();
+            player.currentTime = 0;
+          }
+        }
+        const qrModal = document.getElementById('qrModal');
+        if (qrModal && qrModal.classList.contains('show')) {
+          qrModal.classList.remove('show');
+        }
+        const taxModal = document.getElementById('taxonomyModal');
+        if (taxModal && taxModal.classList.contains('show')) {
+          taxModal.classList.remove('show');
+        }
+      }
+    });
+
+    // Estado compartido de la página. El servidor entrega los vídeos y sus metadatos al iniciar.
+    const NONE_FILTER = '__VIDEOEXPLORER_NONE__';
+    let videos = [], meta = {}, settings = { aliases: {}, hidden: {}, custom: {} }, favorites = false, current = null, videoHistoryEntry = false, activeContent = '', pageSize = 50, currentPage = 1;
+    const durationCache = new Map(), durationPending = new Set();
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const humanDate = s => {
+      if (!s) return 'Fecha desconocida';
+      const [y, m, d] = s.split('-');
+      if (m === '01' && d === '01') return y;
+      return new Date(+y, +m - 1, +d).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+    };
+    const prettySize = n => n > 1e9 ? (n / 1e9).toFixed(1) + ' GB' : Math.round(n / 1e6) + ' MB';
+    const compactDate = s => {
+      const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      return m ? `${m[3]}/${m[2]}/${m[1]}` : 'Fecha desconocida';
+    };
+
+    function syncFavoriteButton() {
+      const b = $('#favFilter');
+      b.classList.toggle('active', favorites);
+      b.setAttribute('aria-pressed', String(favorites));
+      b.setAttribute('aria-label', favorites ? 'Mostrar todos los vídeos' : 'Mostrar favoritos');
+      b.title = favorites ? 'Mostrar todos los vídeos' : 'Mostrar favoritos';
+      b.querySelector('img').src = favorites ? '/Images/EstrellaRellena.png?v=20261018d' : '/Images/EstrellaVacia.png?v=20261018d';
+    }
+
+    // Punto de entrada: pide el catálogo, prepara filtros y conecta los controles de la página.
+    async function init() {
+      try {
+        const r = await fetch('/api/library');
+        ({ videos, meta } = await r.json());
+        settings = meta.__settings__ || settings;
+        renderFacets();
+        renderContentButtons();
+        render();
+      } catch (e) {
+        $('#grid').innerHTML = '<div class="empty">No se pudo leer la carpeta Videos. Comprueba que has iniciado la app con <b>python app.py</b>.</div>';
+      }
+    }
+
+    // Presentación: limpia nombres técnicos de cámara sin cambiar el nombre del archivo.
+    function friendlyTitle(s) {
+      let t = s.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+      if (/^(CIMG|MVI|IMG|MOV|DSC)[ _-]*\d+$/i.test(t)) return 'Vídeo ' + t.match(/\d+/)[0];
+      return t;
+    }
+
+    function titleFor(v) {
+      return String(settings.titles?.[v.id] || '').trim() || friendlyTitle(v.name);
+    }
+
+    // Cada definición indica qué valores de un vídeo alimentan una categoría de filtro.
+    const filterDefs = [
+      { id: 'date', label: 'Fecha', icon: '<img class="facet-icon" src="/Images/Calendario.png?v=20261018b" alt="">', values: v => [v.year] },
+      { id: 'place', label: 'Lugar', icon: '<img class="facet-icon" src="/Images/Compas.png?v=20261018b" alt="">', values: v => [...new Set([...(v.places || []), ...(meta[v.id]?.places || [])])] },
+      { id: 'people', label: 'Personas', icon: '<img class="facet-icon" src="/Images/Personas.png?v=20261018a" alt="">', values: v => [...new Set([...(v.people || []), ...(meta[v.id]?.people || [])])] },
+      { id: 'tags', label: 'Contenido', icon: '🏷️', values: v => [...new Set([...(v.contentTags || []), ...(meta[v.id]?.tags || [])])] }
+    ];
+
+    let filters = { date: new Set(), place: new Set(), people: new Set(), tags: new Set() }, facetOpen = { date: true, place: false, people: false, tags: false };
+
+    // Taxonomía: compara etiquetas ignorando mayúsculas, tildes y espacios repetidos.
+    function normalizeFacet(value) {
+      return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('es');
+    }
+
+    function labelFor(key, value) {
+      return settings.aliases?.[key]?.[value] || value;
+    }
+
+    function isHidden(key, value) {
+      return (settings.hidden?.[key] || []).some(raw => normalizeFacet(raw) === normalizeFacet(value) || normalizeFacet(labelFor(key, raw)) === normalizeFacet(value));
+    }
+
+    function filterValues(v, key) {
+      return valuesFor(v, key).map(value => labelFor(key, value));
+    }
+
+    // Oculta las etiquetas automáticas que el usuario quitó de una ficha.
+    function autoTagsFor(v) {
+      const hidden = new Set(Object.values(meta[v.id]?.removedLabels || {}).flat().map(normalizeFacet));
+      return (v.autoTags || []).filter(x => !hidden.has(normalizeFacet(x)));
+    }
+
+    function valuesFor(v, key) {
+      const hidden = new Set((meta[v.id]?.removedLabels?.[key] || []).map(normalizeFacet));
+      return filterDefs.find(f => f.id === key).values(v).filter(x => !hidden.has(normalizeFacet(x)));
+    }
+
+    // Devuelve si un vídeo pasa los filtros, búsqueda y favoritos activos.
+    function matches(v, skip = '') {
+      let m = meta[v.id] || {};
+      if (favorites && !m.favorite) return false;
+      if (activeContent === NONE_FILTER) {
+        if (filterValues(v, 'tags').length) return false;
+      } else if (activeContent && !filterValues(v, 'tags').some(x => normalizeFacet(x) === normalizeFacet(labelFor('tags', activeContent)))) return false;
+      let q = $('#q').value.trim().toLocaleLowerCase('es');
+      if (q) {
+        let hay = [titleFor(v), v.name, v.file, v.folder, ...autoTagsFor(v), ...(m.tags || []), ...(m.people || [])].join(' ').toLocaleLowerCase('es');
+        if (!hay.includes(q)) return false;
+      }
+      for (const f of filterDefs) {
+        let excluded = filters[f.id];
+        if (f.id === skip || !excluded.size) continue;
+        const values = filterValues(v, f.id);
+        if (!values.length && excluded.has(NONE_FILTER)) return false;
+        const blocked = new Set([...excluded].filter(x => x !== NONE_FILTER).map(normalizeFacet));
+        if (values.some(x => blocked.has(normalizeFacet(x)))) return false;
+      }
+      return true;
+    }
+
+    // Cuenta cuántos vídeos tienen cada valor para mostrar los filtros y sus cifras.
+    function taxonomyCountMap(key, filtered, display = false) {
+      const f = filterDefs.find(item => item.id === key), counts = new Map();
+      for (const v of videos) {
+        if (filtered && !matches(v, key)) continue;
+        for (const raw of new Set(valuesFor(v, key))) {
+          const value = display ? labelFor(key, raw) : raw, id = normalizeFacet(value), entry = counts.get(id);
+          if (entry) entry.count++;
+          else counts.set(id, { value, count: 1 });
+        }
+      }
+      for (const raw of settings.custom?.[key] || []) {
+        const value = display ? labelFor(key, raw) : raw, id = normalizeFacet(value);
+        if (!counts.has(id)) counts.set(id, { value, count: 0 });
+      }
+      return counts;
+    }
+
+    function updateFilterSummary() {
+      $('#facets').querySelectorAll('[data-filter]').forEach(c => c.checked = ![...filters[c.dataset.filter]].some(v => normalizeFacet(v) === normalizeFacet(c.value)));
+      for (const f of filterDefs.filter(x => x.id !== 'tags')) {
+        const d = $(`#facets [data-facet="${f.id}"]`);
+        if (!d) continue;
+        d.querySelector('.facet-active')?.remove();
+        const excludedCount = filters[f.id].size;
+        d.classList.toggle('has-applied-filter', excludedCount > 0);
+        const toggle = d.querySelector('[data-toggle-all]');
+        if (toggle) toggle.textContent = excludedCount ? 'Marcar todos' : 'Desmarcar todos';
+      }
+    }
+
+    // Dibuja el panel de filtros y mantiene sus selecciones actuales.
+    function renderFacets() {
+      const host = $('#facets');
+      host.innerHTML = filterDefs.filter(f => f.id !== 'tags').map(f => {
+        let counts = taxonomyCountMap(f.id, false, true), opts = [...counts.values()].filter(o => !isHidden(f.id, o.value));
+        opts.sort((a, b) => f.id === 'date' ? (Number(a.value) - Number(b.value)) : a.value.localeCompare(b.value, 'es', { sensitivity: 'base' }));
+        const open = facetOpen[f.id], noneCount = videos.filter(v => !filterValues(v, f.id).length).length;
+        return `<details class="facet" name="filter-accordion" data-facet="${f.id}" ${open ? 'open' : ''}><summary><span class="facet-title"><span class="filter-applied-leaf" title="Filtros aplicados" aria-label="Filtros aplicados">❧</span>${f.icon}<span>${f.label}</span></span></summary><div class="facet-options"><button type="button" class="facet-toggle-all" data-toggle-all="${f.id}">${filters[f.id].size ? 'Marcar todos' : 'Desmarcar todos'}</button><label class="facet-option facet-option-none"><input type="checkbox" data-filter="${f.id}" value="${esc(NONE_FILTER)}"><span>Ninguna</span><span class="facet-count">${noneCount}</span></label>${opts.length ? opts.map(o => `<label class="facet-option"><input type="checkbox" data-filter="${f.id}" value="${esc(o.value)}"><span title="${esc(o.value)}">${esc(o.value)}</span><span class="facet-count">${o.count}</span></label>`).join('') : '<div class="facet-empty">No hay elementos disponibles todavía.</div>'}</div></details>`;
+      }).join('');
+      host.querySelectorAll('details').forEach(d => d.ontoggle = () => {
+        if (d.open) {
+          host.querySelectorAll('details').forEach(other => {
+            if (other !== d && other.open) other.open = false;
+          });
+          const cf = $('.content-filter');
+          if (cf && cf.open) cf.open = false;
+        }
+        facetOpen[d.dataset.facet] = d.open;
+      });
+      updateFilterSummary();
+    }
+
+    function renderContentButtons() {
+      $('.content-filter').classList.toggle('has-applied-filter', Boolean(activeContent));
+      const values = [...taxonomyCountMap('tags', false, true).values()].filter(o => !isHidden('tags', o.value)).sort((a, b) => a.value.localeCompare(b.value, 'es', { sensitivity: 'base' })), noneCount = videos.filter(v => !filterValues(v, 'tags').length).length;
+      $('#contentButtons').innerHTML = `<button type="button" class="content-chip ${activeContent === NONE_FILTER ? 'active' : ''}" data-content="${esc(NONE_FILTER)}">Ninguna <span>${noneCount}</span></button>` + (values.length ? values.map(o => `<button type="button" class="content-chip ${normalizeFacet(activeContent) === normalizeFacet(o.value) ? 'active' : ''}" data-content="${esc(o.value)}">${esc(o.value)} <span>${o.count}</span></button>`).join('') : '<div class="facet-empty">Todavía no hay etiquetas de contenido.</div>');
+    }
+
+    function allTaxonomyValues(key) {
+      return [...taxonomyCountMap(key, false).values()].map(item => item.value).sort((a, b) => labelFor(key, a).localeCompare(labelFor(key, b), 'es'));
+    }
+
+    // Construye el editor de nombres, valores ocultos y vocabulario personalizado.
+    function renderTaxonomy() {
+      const counts = {};
+      for (const f of filterDefs) counts[f.id] = taxonomyCountMap(f.id, false);
+      $('#taxonomyEditor').innerHTML = filterDefs.map(f => {
+        let values = allTaxonomyValues(f.id);
+        let editable = ['people', 'tags'].includes(f.id);
+        return `<details class="tax-category" open><summary>${f.icon} ${f.label}</summary><p class="tax-help">${editable ? 'Cambia el nombre visible u ocúltalo de los filtros. Añade términos y asígnalos después desde la ficha del vídeo.' : 'Personaliza el nombre o muestra/oculta valores derivados de los archivos.'}</p><div class="tax-list">${values.length ? values.map(value => `<div class="tax-row"><span class="tax-count">${counts[f.id].get(normalizeFacet(value))?.count || 0}</span><input aria-label="Nombre visible" data-tax-input="${f.id}" data-value="${esc(value)}" value="${esc(labelFor(f.id, value))}"><button class="tax-action" data-tax-action="save" data-category="${f.id}" data-value="${esc(value)}">Guardar nombre</button><button class="tax-action" data-tax-action="toggle" data-category="${f.id}" data-value="${esc(value)}">${isHidden(f.id, value) ? 'Mostrar' : 'Ocultar'}</button>${settings.aliases?.[f.id]?.[value] ? `<button class="tax-action" data-tax-action="reset" data-category="${f.id}" data-value="${esc(value)}">Restablecer</button>` : ''}</div>`).join('') : '<div class="facet-empty">Todavía no hay elementos en esta categoría.</div>'}</div>${editable ? `<div class="tax-add"><input placeholder="Añadir ${f.label.toLocaleLowerCase('es')}" data-tax-new="${f.id}"><button class="action" data-tax-action="add" data-category="${f.id}">Añadir</button></div>` : ''}</details>`;
+      }).join('');
+    }
+
+    async function saveSettings() {
+      try {
+        const r = await fetch('/api/settings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ settings }) });
+        if (!r.ok) { toast('No se pudieron guardar los ajustes'); return false; }
+        return true;
+      } catch {
+        toast('No se pudieron guardar los ajustes');
+        return false;
+      }
+    }
+
+    // Convierte un vídeo del catálogo en la tarjeta que aparece en la galería.
+    function cardMarkup(v) {
+      let m = meta[v.id] || {};
+      const labels = [...new Set([...autoTagsFor(v), ...(m.places || []), ...(m.people || []), ...(m.tags || [])])].filter(x => !/^20\d{2}$/.test(String(x).trim()));
+      const visible = labels.length > 4 ? [...labels.slice(0, 3), '…'] : labels.slice(0, 4);
+      const labelMarkup = visible.map(t => `<span class="tag ${t === '…' ? 'tag-more' : ''}" title="${t === '…' ? `${labels.length - 3} etiquetas más` : esc(t)}">${esc(t)}</span>`).join('');
+      const displayTitle = titleFor(v), duration = durationCache.get(v.id) ?? '…', star = m.favorite ? '/Images/EstrellaRellena.png?v=20261018d' : '/Images/EstrellaVacia.png?v=20261018d';
+      return `<article class="card" data-id="${esc(v.id)}"><div class="thumb"><img loading="lazy" data-thumb="${esc(v.id)}" alt=""><span class="play">▶</span>${m.favorite ? `<span class="heart on" aria-hidden="true"><img src="${star}" alt=""></span>` : ''}<span class="badge" title="Duración" aria-label="Duración ${esc(duration)}">${esc(duration)}</span></div><div class="cardbody"><div class="card-meta"><span class="date">${esc(compactDate(v.date))}</span><span class="size">${prettySize(v.size)}</span></div><div class="title-row"><div class="title" title="${esc(displayTitle)}">${esc(displayTitle)}</div><button type="button" class="edit-title" aria-label="Editar título visible"><img src="/Images/Pluma.png?v=20261018d" alt=""></button></div>${visible.length ? `<div class="tagline" aria-label="Etiquetas">${labelMarkup}</div>` : ''}</div></article>`;
+    }
+
+    function applyGridColumns() {
+      const requested = Number($('#cardColumns').value) || 6;
+      document.querySelectorAll('.video-grid').forEach(grid => {
+        const minWidth = 145, gap = 13, maxFit = Math.max(1, Math.floor((grid.clientWidth + gap) / (minWidth + gap)));
+        grid.style.gridTemplateColumns = `repeat(${Math.min(requested, maxFit)},minmax(0,1fr))`;
+      });
+    }
+
+    // Vuelve a filtrar y dibujar la galería tras cualquier cambio de búsqueda u orden.
+    function render() {
+      let order = $('#sort').value;
+      updateFilterSummary();
+      let list = videos.filter(v => matches(v));
+      if (order === 'old') list.reverse();
+      if (order === 'name') list.sort((a, b) => titleFor(a).localeCompare(titleFor(b), 'es'));
+      $('#count').textContent = `${list.length.toLocaleString('es-ES')} ${list.length === 1 ? 'vídeo' : 'vídeos'}`;
+      const pageCount = Math.max(1, Math.ceil(list.length / pageSize));
+      currentPage = Math.min(currentPage, pageCount);
+      const pager = $('#pagination');
+      pager.hidden = pageCount <= 1;
+      $('#pageStatus').textContent = `Página ${currentPage} de ${pageCount}`;
+      $('#pagePrev').disabled = currentPage <= 1;
+      $('#pageNext').disabled = currentPage >= pageCount;
+      const pageVideos = list.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+      const gallery = $('#grid');
+      gallery.classList.add('single');
+      gallery.innerHTML = list.length ? `<div class="video-grid">${pageVideos.map(cardMarkup).join('')}</div>` : '<div class="orientation-empty">No hay vídeos con estos filtros.</div>';
+      applyGridColumns();
+      loadThumbs();
+      $('#grid').onclick = async e => {
+        const card = e.target.closest('.card');
+        if (!card) return;
+        const v = videos.find(x => x.id === card.dataset.id);
+        if (e.target.closest('.edit-title')) {
+          await editVideoTitle(v);
+          return;
+        }
+        openVideo(v);
+      };
+    }
+
+    async function editVideoTitle(v) {
+      const previous = titleFor(v), oldOverride = settings.titles?.[v.id], next = prompt('Título visible de la ficha. Déjalo vacío para volver al nombre del archivo:', previous);
+      if (next === null) return;
+      const customTitle = next.trim();
+      if (customTitle.length > 200) { toast('El título no puede superar 200 caracteres'); return; }
+      settings.titles ??= {};
+      if (customTitle) settings.titles[v.id] = customTitle;
+      else delete settings.titles[v.id];
+      if (!await saveSettings()) {
+        if (oldOverride !== undefined) settings.titles[v.id] = oldOverride;
+        else delete settings.titles[v.id];
+        render();
+        return;
+      }
+      if (current?.id === v.id) $('#modalTitle').textContent = titleFor(v);
+      render();
+      toast(customTitle ? 'Título guardado' : 'Se muestra el nombre del archivo');
+    }
+
+    async function saveVideoMetadata(id, patch) {
+      let old = meta[id] || {};
+      meta[id] = { ...old, ...patch };
+      if (['people', 'places', 'tags'].some(k => k in patch)) {
+        meta[id].removedLabels = { ...(old.removedLabels || {}), ...(patch.removedLabels || {}) };
+        for (const k of ['people', 'places', 'tags']) {
+          if (k in patch) meta[id].removedLabels[k] = (meta[id].removedLabels[k] || []).filter(x => !(patch[k] || []).some(y => normalizeFacet(x) === normalizeFacet(y)));
+        }
+      }
+      if (['people', 'places', 'tags'].some(k => k in patch)) renderFacets();
+      if ('tags' in patch) renderContentButtons();
+      if (current?.id === id) renderVideoLabels(current);
+      await fetch('/api/meta', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, ...meta[id] }) });
+      render();
+    }
+
+    function renderVideoLabels(v) {
+      const m = meta[v.id] || {}, removed = m.removedLabels || {};
+      const categories = [
+        ['Personas', v.people || [], m.people || [], 'people'],
+        ['Lugar', v.places || [], m.places || [], 'places'],
+        ['Contenido', v.contentTags || [], m.tags || [], 'tags']
+      ];
+      const categoryMarkup = categories.map(([title, automatic, manual, key]) => {
+        const hidden = new Set((removed[key] || []).map(x => normalizeFacet(labelFor(key, x)))), all = [...new Set([...automatic, ...manual].map(x => labelFor(key, x)))].filter(x => !hidden.has(normalizeFacet(x)));
+        return `<div class="video-category"><strong>${title}</strong>${all.length ? all.map(value => `<span>${esc(value)}<button class="remove-label" title="Quitar etiqueta" aria-label="Quitar ${esc(value)}" data-remove-label="${key}" data-label="${esc(value)}">×</button></span>`).join('') : '<span class="video-label-empty">Sin etiqueta</span>'}</div>`;
+      }).join('');
+      $('#videoCategories').innerHTML = categoryMarkup;
+    }
+
+    function openVideo(v) {
+      current = v;
+      let m = meta[v.id] || {};
+      document.body.classList.add('video-modal-open');
+      $('#modalTitle').textContent = titleFor(v);
+      const player = $('#player');
+      player.src = '/media/' + v.id.split('/').map(encodeURIComponent).join('/') + '?v=' + encodeURIComponent(v.size);
+      try { player.load(); } catch (e) {}
+      $('#details').innerHTML = `<span class="date-detail"><img class="detail-calendar" src="/Images/Calendario.png?v=20261018c" alt=""><span>${esc(humanDate(v.date))}</span></span>`;
+      const favoriteButton = $('#favoriteDetail');
+      favoriteButton.classList.toggle('is-favorite', !!m.favorite);
+      favoriteButton.setAttribute('aria-pressed', String(!!m.favorite));
+      favoriteButton.setAttribute('aria-label', m.favorite ? 'Quitar de favoritos' : 'Añadir a favoritos');
+      /*favoriteButton.title = m.favorite ? 'Quitar de favoritos' : 'Añadir a favoritos';*/
+      favoriteButton.querySelector('img').src = m.favorite ? '/Images/EstrellaRellena.png?v=20261018d' : '/Images/EstrellaVacia.png?v=20261018d';
+      favoriteButton.querySelector('img').alt = m.favorite ? 'En favoritos' : 'No es favorito';
+      favoriteButton.querySelector('.sr-only').textContent = m.favorite ? 'Quitar de favoritos' : 'Añadir a favoritos';
+      renderVideoLabels(v);
+      $('#people').value = '';
+      $('#placesInput').value = '';
+      $('#tags').value = '';
+      $('#modal').classList.add('show');
+      loadMetadata(v);
+      $('#editModalTitle').onclick = () => editVideoTitle(v);
+      $('#favoriteDetail').onclick = () => {
+        saveVideoMetadata(v.id, { favorite: !((meta[v.id] || {}).favorite) }).then(() => openVideo(v));
+      };
+    }
+
+    const thumbObserver = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) {
+        thumbObserver.unobserve(e.target);
+        const v = videos.find(item => item.id === e.target.dataset.thumb);
+        if (v) loadCardDuration(v);
+        enqueueThumb(e.target);
+      }
+    }), { rootMargin: '180px' });
+
+    let thumbJobs = 0, thumbQueue = [];
+
+    function loadThumbs() {
+      document.querySelectorAll('[data-thumb]').forEach(img => thumbObserver.observe(img));
+    }
+
+    function formatCardDuration(value) {
+      const total = Math.max(0, Math.round(Number(value) || 0)), hours = Math.floor(total / 3600), minutes = Math.floor((total % 3600) / 60), seconds = total % 60;
+      return hours ? `${hours}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}` : `${minutes}:${String(seconds).padStart(2, '0')}`;
+    }
+
+    async function loadCardDuration(v) {
+      if (durationCache.has(v.id)) { updateCardDuration(v.id, durationCache.get(v.id)); return; }
+      if (durationPending.has(v.id)) return;
+      durationPending.add(v.id);
+      try {
+        const r = await fetch('/api/metadata?id=' + encodeURIComponent(v.id));
+        const m = await r.json(), text = m.available && !m.error && m.duration != null ? formatCardDuration(m.duration) : '—:—';
+        durationCache.set(v.id, text);
+        updateCardDuration(v.id, text);
+      } catch {
+        durationCache.set(v.id, '—:—');
+        updateCardDuration(v.id, '—:—');
+      } finally {
+        durationPending.delete(v.id);
+      }
+    }
+
+    function updateCardDuration(id, text) {
+      document.querySelectorAll('.card').forEach(card => {
+        if (card.dataset.id === id) {
+          const badge = card.querySelector('.badge');
+          if (badge) {
+            badge.textContent = text;
+            badge.setAttribute('aria-label', 'Duración ' + text);
+          }
+        }
+      });
+    }
+
+    function enqueueThumb(img) {
+      thumbQueue.push(img);
+      runThumbs();
+    }
+
+    async function runThumbs() {
+      while (thumbJobs < 3 && thumbQueue.length) {
+        let img = thumbQueue.shift();
+        thumbJobs++;
+        try { await makeThumb(img); } finally { thumbJobs--; }
+      }
+    }
+
+    async function makeThumb(img) {
+      const id = img.dataset.thumb;
+      try {
+        const cached = await fetch('/api/thumbnail?id=' + encodeURIComponent(id));
+        if (cached.ok) { img.src = URL.createObjectURL(await cached.blob()); return; }
+      } catch {}
+      return new Promise(resolve => {
+        const v = document.createElement('video');
+        v.muted = true;
+        v.preload = 'metadata';
+        v.playsInline = true;
+        v.src = '/media/' + id.split('/').map(encodeURIComponent).join('/');
+        let done = false;
+        const finish = async () => {
+          if (done) return;
+          done = true;
+          try {
+            const c = document.createElement('canvas'), ratio = v.videoWidth / v.videoHeight;
+            c.width = ratio >= 1 ? 320 : Math.max(1, Math.round(320 * ratio));
+            c.height = ratio >= 1 ? Math.max(1, Math.round(320 / ratio)) : 320;
+            c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+            const data = c.toDataURL('image/jpeg', .72);
+            img.src = data;
+            await fetch('/api/thumbnail', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, data }) });
+          } catch {
+            img.outerHTML = '<span class="fallback">🎞️</span>';
+          } finally {
+            v.removeAttribute('src');
+            v.load();
+            resolve();
+          }
+        };
+        v.onloadedmetadata = () => { try { v.currentTime = Math.min(2, Math.max(.2, v.duration * .12)); } catch {} };
+        v.onseeked = finish;
+        v.onerror = () => { if (!done) { done = true; img.outerHTML = '<span class="fallback">🎞️</span>'; resolve(); } };
+        setTimeout(() => { if (!done) { done = true; img.outerHTML = '<span class="fallback">🎞️</span>'; v.removeAttribute('src'); resolve(); } }, 12000);
+      });
+    }
+
+    async function loadMetadata(v) {
+      try {
+        const r = await fetch('/api/metadata?id=' + encodeURIComponent(v.id));
+        const m = await r.json();
+        if (current?.id !== v.id) return;
+        const bits = [prettySize(v.size), String(v.ext || '').toUpperCase()].filter(Boolean);
+        if (m.available && !m.error) {
+          if (m.width && m.height) bits.push('Resolución ' + m.width + ' × ' + m.height);
+          if (m.codec) bits.push(m.codec.toUpperCase());
+        }
+        const target = $('#technicalInfo');
+        if (target) target.textContent = bits.join(' · ');
+      } catch {
+        const target = $('#technicalInfo');
+        if (target) target.textContent = '';
+      }
+    }
+
+    function toast(s) {
+      $('#toast').textContent = s;
+      $('#toast').classList.add('show');
+      setTimeout(() => $('#toast').classList.remove('show'), 2200);
+    }
+
+    $('#videoCategories').onclick = e => {
+      const b = e.target.closest('[data-remove-label]');
+      if (!b || !current) return;
+      const key = b.dataset.removeLabel, value = b.dataset.label, m = meta[current.id] || {}, automatic = key === 'people' ? current.people || [] : key === 'places' ? current.places || [] : current.contentTags || [], targets = [...new Set([...automatic, ...(m[key] || [])].filter(x => normalizeFacet(labelFor(key, x)) === normalizeFacet(value)))], next = (m[key] || []).filter(x => normalizeFacet(labelFor(key, x)) !== normalizeFacet(value)), removed = { ...(m.removedLabels || {}) };
+      removed[key] = [...new Set([...(removed[key] || []), ...targets])];
+      saveVideoMetadata(current.id, { [key]: next, removedLabels: removed }).then(() => toast('Etiqueta eliminada'));
+    };
+
+    $('#close').onclick = () => {
+      $('#modal').classList.remove('show');
+      document.body.classList.remove('video-modal-open');
+      $('#player').pause();
+      $('#player').removeAttribute('src');
+    };
+
+    $('#modal').onclick = e => { if (e.target.id === 'modal') $('#close').click(); };
+
+    $('#save').onclick = async () => {
+      const split = id => $(id).value.split(',').map(x => x.trim()).filter(Boolean), merge = (key, id) => [...new Map([...(meta[current.id]?.[key] || []), ...split(id)].map(x => [normalizeFacet(x), x])).values()];
+      await saveVideoMetadata(current.id, { people: merge('people', '#people'), places: merge('places', '#placesInput'), tags: merge('tags', '#tags') });
+      $('#people').value = '';
+      $('#placesInput').value = '';
+      $('#tags').value = '';
+      toast('Etiquetas añadidas');
+    };
+
+    $('#delete').onclick = async () => {
+      if (!confirm(`¿Quieres eliminar “${current.name}” de la carpeta Videos? Esta acción no se puede deshacer.`)) return;
+      let r = await fetch('/api/delete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: current.id }) });
+      if (!r.ok) { toast('No se pudo eliminar el vídeo'); return; }
+      videos = videos.filter(v => v.id !== current.id);
+      meta[current.id] = undefined;
+      $('#close').click();
+      render();
+      toast('Vídeo eliminado');
+    };
+
+    $('#contentButtons').onclick = e => {
+      const b = e.target.closest('[data-content]');
+      if (!b) return;
+      const value = b.dataset.content;
+      activeContent = normalizeFacet(activeContent) === normalizeFacet(value) ? '' : value;
+      currentPage = 1;
+      for (const set of Object.values(filters)) set.clear();
+      $('#q').value = '';
+      favorites = false;
+      syncFavoriteButton();
+      renderContentButtons();
+      render();
+    };
+
+    $('#facets').onchange = e => {
+      const c = e.target.closest('[data-filter]');
+      if (!c) return;
+      currentPage = 1;
+      const set = filters[c.dataset.filter];
+      const existing = [...set].find(v => normalizeFacet(v) === normalizeFacet(c.value));
+      if (c.checked) { if (existing !== undefined) set.delete(existing); }
+      else if (existing === undefined) set.add(c.value);
+      render();
+    };
+
+    $('#facets').onclick = e => {
+      const b = e.target.closest('[data-toggle-all]');
+      if (!b) return;
+      e.preventDefault();
+      currentPage = 1;
+      const key = b.dataset.toggleAll, boxes = [...$('#facets').querySelectorAll(`[data-filter="${key}"]`)], set = filters[key];
+      if (set.size) { set.clear(); } else for (const c of boxes) set.add(c.value);
+      render();
+    };
+
+    $('#clearFilters').onclick = () => {
+      currentPage = 1;
+      for (const set of Object.values(filters)) set.clear();
+      favorites = false;
+      activeContent = '';
+      $('#q').value = '';
+      syncFavoriteButton();
+      renderContentButtons();
+      render();
+    };
+
+    $('#q').oninput = () => { currentPage = 1; render(); };
+    $('#sort').onchange = () => { currentPage = 1; render(); };
+    $('#favFilter').onclick = () => { favorites = !favorites; currentPage = 1; syncFavoriteButton(); render(); };
+    $('#pageSize').onchange = () => { pageSize = Number($('#pageSize').value) || 50; currentPage = 1; render(); };
+    $('#pagePrev').onclick = () => { if (currentPage > 1) { currentPage--; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); } };
+    $('#pageNext').onclick = () => { currentPage++; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    $('#cardColumns').onchange = applyGridColumns;
+    window.addEventListener('resize', applyGridColumns);
+
+    const mobileFilters = $('#mobileFilterToggle'), filterPanel = $('.filters'), mobileViewport = window.matchMedia('(max-width: 850px)'), mobileFiltersHost = $('#mobileFiltersHost'), desktopContent = $('.content'), contentFilter = $('.content-filter');
+
+    contentFilter.ontoggle = () => {
+      if (contentFilter.open) {
+        $('#facets').querySelectorAll('details').forEach(d => {
+          if (d.open) d.open = false;
+        });
+        Object.keys(facetOpen).forEach(k => { facetOpen[k] = false; });
+      }
+    };
+
+    function setMobileFilters(collapsed) {
+      if (collapsed && mobileViewport.matches) {
+        Object.assign(facetOpen, { date: false, place: false, people: false, tags: false });
+        filterPanel.querySelectorAll('.facet').forEach(d => { d.open = false; });
+        contentFilter.open = false;
+      }
+      filterPanel.classList.toggle('mobile-collapsed', collapsed);
+      if (mobileFilters) {
+        mobileFilters.setAttribute('aria-expanded', String(!collapsed));
+        mobileFilters.classList.toggle('active', !collapsed);
+        mobileFilters.innerHTML = `<span class="mobile-filter-icon">⚙</span> <span class="mobile-filter-text">Filtros ${collapsed ? '▾' : '▴'}</span>`;
+      }
+    }
+
+    function placeFilters(isMobile) {
+      if (isMobile) {
+        Object.assign(facetOpen, { date: false, place: false, people: false, tags: false });
+        contentFilter.open = false;
+        mobileFiltersHost.append(filterPanel);
+        setMobileFilters(true);
+      } else {
+        Object.assign(facetOpen, { date: true, place: false, people: false, tags: false });
+        contentFilter.open = false;
+        desktopContent.append(filterPanel);
+        filterPanel.classList.remove('mobile-collapsed');
+      }
+    }
+
+    placeFilters(mobileViewport.matches);
+    if (mobileFilters) {
+      mobileFilters.onclick = () => setMobileFilters(!filterPanel.classList.contains('mobile-collapsed'));
+    }
+    mobileViewport.addEventListener('change', event => { placeFilters(event.matches); renderFacets(); });
+
+    $('#editTaxonomy').onclick = () => { $('#taxonomyModal').classList.add('show'); renderTaxonomy(); };
+    $('#taxonomyClose').onclick = () => $('#taxonomyModal').classList.remove('show');
+    $('#taxonomyModal').onclick = e => { if (e.target.id === 'taxonomyModal') $('#taxonomyModal').classList.remove('show'); };
+
+    $('#phoneBtn').onclick = () => $('#qrModal').classList.add('show');
+    $('#qrClose').onclick = () => $('#qrModal').classList.remove('show');
+    $('#qrModal').onclick = e => { if (e.target.id === 'qrModal') $('#qrModal').classList.remove('show'); };
+
+    $('#taxonomyEditor').onclick = async e => {
+      const b = e.target.closest('[data-tax-action]');
+      if (!b) return;
+      const cat = b.dataset.category, raw = b.dataset.value, action = b.dataset.taxAction;
+      if (action === 'add') {
+        const input = $(`[data-tax-new="${cat}"]`), value = input.value.trim();
+        if (!value) return;
+        settings.custom ??= {};
+        settings.custom[cat] ??= [];
+        if (!settings.custom[cat].includes(value)) settings.custom[cat].push(value);
+        input.value = '';
+      } else if (action === 'save') {
+        const input = [...$('#taxonomyEditor').querySelectorAll('[data-tax-input]')].find(x => x.dataset.taxInput === cat && x.dataset.value === raw);
+        const value = input?.value.trim();
+        if (!value) return;
+        settings.aliases ??= {};
+        settings.aliases[cat] ??= {};
+        const prior = labelFor(cat, raw), wasActive = [...filters[cat]].some(x => normalizeFacet(x) === normalizeFacet(prior));
+        if (value === raw) delete settings.aliases[cat][raw];
+        else settings.aliases[cat][raw] = value;
+        if (wasActive) filters[cat] = new Set([...filters[cat]].map(x => normalizeFacet(x) === normalizeFacet(prior) ? value : x));
+      } else if (action === 'reset') {
+        const prior = labelFor(cat, raw);
+        if ([...filters[cat]].some(x => normalizeFacet(x) === normalizeFacet(prior))) filters[cat] = new Set([...filters[cat]].map(x => normalizeFacet(x) === normalizeFacet(prior) ? raw : x));
+        delete settings.aliases?.[cat]?.[raw];
+      } else if (action === 'toggle') {
+        settings.hidden ??= {};
+        settings.hidden[cat] ??= [];
+        const i = settings.hidden[cat].indexOf(raw);
+        if (i < 0) {
+          settings.hidden[cat].push(raw);
+          const hiddenLabel = labelFor(cat, raw);
+          filters[cat] = new Set([...filters[cat]].filter(x => normalizeFacet(x) !== normalizeFacet(hiddenLabel) && normalizeFacet(x) !== normalizeFacet(raw)));
+        } else {
+          settings.hidden[cat].splice(i, 1);
+        }
+      }
+      await saveSettings();
+      renderTaxonomy();
+      renderFacets();
+      renderContentButtons();
+      render();
+      toast(action === 'add' ? 'Elemento añadido' : 'Cambios guardados');
+    };
+
+    init();
+  </script>
+</body>
+</html>

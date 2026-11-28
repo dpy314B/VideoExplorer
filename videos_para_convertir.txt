@@ -1,0 +1,267 @@
+# LISTA DE ARCHIVOS QUE REQUIEREN CONVERSIÓN A MP4 (H.264 + AAC)
+# Generado automáticamente por VideoExplorer
+# Total archivos: 257
+
+=== 1. ARCHIVOS HUÉRFANOS EN ConvertedVideos (2 archivos AVI que faltan en Videos) ===
+ConvertedVideos\AVI-originals\Delfines.AVI
+ConvertedVideos\AVI-originals\Delfines2.AVI
+
+=== 2. ARCHIVOS CON FORMATOS NO WEB EN Videos (53 archivos) ===
+Videos\Boda Rosita - Daniel (Videos)\03030.MTS
+Videos\Boda Rosita - Daniel (Videos)\03031.MTS
+Videos\Boda Rosita - Daniel (Videos)\03032.MTS
+Videos\Boda Rosita - Daniel (Videos)\03033.MTS
+Videos\Boda Rosita - Daniel (Videos)\03034.MTS
+Videos\Boda Rosita - Daniel (Videos)\03035.MTS
+Videos\Boda Rosita - Daniel (Videos)\03036.MTS
+Videos\Boda Rosita - Daniel (Videos)\03037.MTS
+Videos\Boda Rosita - Daniel (Videos)\03038.MTS
+Videos\Boda Rosita - Daniel (Videos)\03039.MTS
+Videos\Boda Rosita - Daniel (Videos)\03040.MTS
+Videos\Boda Rosita - Daniel (Videos)\03041.MTS
+Videos\Boda Rosita - Daniel (Videos)\03042.MTS
+Videos\Boda Rosita - Daniel (Videos)\03043.MTS
+Videos\Boda Rosita - Daniel (Videos)\03044.MTS
+Videos\Boda Rosita - Daniel (Videos)\03045.MTS
+Videos\Boda Rosita - Daniel (Videos)\03046.MTS
+Videos\Boda Rosita - Daniel (Videos)\03047.MTS
+Videos\Boda Rosita - Daniel (Videos)\03048.MTS
+Videos\Boda Rosita - Daniel (Videos)\03049.MTS
+Videos\Boda Rosita - Daniel (Videos)\03050.MTS
+Videos\Boda Rosita - Daniel (Videos)\03051.MTS
+Videos\Boda Rosita - Daniel (Videos)\03052.MTS
+Videos\Boda Rosita - Daniel (Videos)\03053.MTS
+Videos\Boda Rosita - Daniel (Videos)\03054.MTS
+Videos\Boda Rosita - Daniel (Videos)\03055.MTS
+Videos\Boda Rosita - Daniel (Videos)\03056.MTS
+Videos\Boda Rosita - Daniel (Videos)\03057.MTS
+Videos\Boda Rosita - Daniel (Videos)\03058.MTS
+Videos\Boda Rosita - Daniel (Videos)\03059.MTS
+Videos\Boda Rosita - Daniel (Videos)\03060.MTS
+Videos\Boda Rosita - Daniel (Videos)\03061.MTS
+Videos\Boda Rosita - Daniel (Videos)\03062.MTS
+Videos\Boda Rosita - Daniel (Videos)\03063.MTS
+Videos\Boda Rosita - Daniel (Videos)\03064.MTS
+Videos\Boda Rosita - Daniel (Videos)\03065.MTS
+Videos\Boda Rosita - Daniel (Videos)\03066.MTS
+Videos\Boda Rosita - Daniel (Videos)\03067.MTS
+Videos\Boda Rosita - Daniel (Videos)\03068.MTS
+Videos\Boda Rosita - Daniel (Videos)\03069.MTS
+Videos\Boda Rosita - Daniel (Videos)\03070.MTS
+Videos\Boda Rosita - Daniel (Videos)\03071.MTS
+Videos\Boda Rosita - Daniel (Videos)\03072.MTS
+Videos\Boda Rosita - Daniel (Videos)\03073.MTS
+Videos\Boda Rosita - Daniel (Videos)\03074.MTS
+Videos\Boda Rosita - Daniel (Videos)\03075.MTS
+Videos\Boda Rosita - Daniel (Videos)\03076.MTS
+Videos\Boda Rosita - Daniel (Videos)\03077.MTS
+Videos\00000.m2ts
+Videos\Cumpleaños Efrain 1 año.mxf
+Videos\MVI_4290.MOV
+Videos\MVI_4291.MOV
+Videos\MVI_4292.MOV
+Videos\Efrain\2017\2017-09-03 Salto al vacio.wmv
+
+=== 3. ARCHIVOS .MP4 CON CÓDEC ANTIGUO MPEG-4 EN Videos (200 archivos) ===
+# Estos archivos tienen extensión .mp4 pero su códec interno es MPEG-4 Part 2
+# Se recomienda convertirlos a H.264 (AVC) + AAC
+Videos\\2019-05-07 Ataque inesperado.mp4
+Videos\\2019-11-04 Salto temerario.mp4
+Videos\\2019-02-04 Serenata cumpleaños Rosa 2.mp4
+Videos\\2019-02-04 Serenata cumpleaños Rosa 1.mp4
+Videos\\2019-05-07 La serpiente no tiene hambre.mp4
+Videos\\2019-05-07 El mono se escapa.mp4
+Videos\\2019-02-04 Serenata cumpleaños Rosa 4.mp4
+Videos\\2019-02-04 Serenata cumpleaños Rosa 3.mp4
+Videos\\ProyectoBulgaria2011.mp4
+Videos\\2025\\20250814_194925.mp4
+Videos\\Atipayan\\2019-01-25 EBDV Conectate a Jesus 1.mp4
+Videos\\Atipayan\\2019-01-25 EBDV Conectate a Jesus 2.mp4
+Videos\\Casa-Hogar\\2019-01-19 Tirolina 1.mp4
+Videos\\Casa-Hogar\\2019-01-19 Tirolina 3.mp4
+Videos\\Casa-Hogar\\2019-01-19 Tirolina 2.mp4
+Videos\\Casa-Hogar\\2019-01-19 Tirolina 4.mp4
+Videos\\Casa-Hogar\\2019-10-26 Trepando y cayendo.mp4
+Videos\\Casa-Hogar\\2019-07-10 Cristofer salta con Efrain.mp4
+Videos\\Casa-Hogar\\2019-10-29 Cristiano reniega con las tareas.mp4
+Videos\\Casa-Hogar\\2019-11-09 Escalando con Jorge y Yoshi.mp4
+Videos\\Casa-Hogar\\2019-07-10 Cristofer salta con Efrain (2).mp4
+Videos\\Casa-Hogar\\2019-12-24 Baile de navidad.mp4
+Videos\\Casa-Hogar\\2019-11-09 Cabaña.mp4
+Videos\\Casa-Hogar\\2020-04-25 Caramelos para todas.mp4
+Videos\\Casa-Hogar\\2020-06-25 Bailando Saya.mp4
+Videos\\Rafael\\2019\\2019-09-03.mp4
+Videos\\Rafael\\2019\\2019-09-30 Cumplemes Rafael.mp4
+Videos\\Rafael\\2019\\2019-12-25 Riendo con Mama.mp4
+Videos\\Rafael\\2019\\2019-11-29 Sonajero.mp4
+Videos\\Rafael\\2020\\2020-01-14 Baño.mp4
+Videos\\Rafael\\2020\\2020-02-03 Tomando agua por primera vez.mp4
+Videos\\Rafael\\2020\\2020-03-06 Primera papilla.mp4
+Videos\\Rafael\\2020\\2020-04-28 Parandose solito.mp4
+Videos\\Rafael\\2020\\2020-05-12 Comiendo platano.mp4
+Videos\\Rafael\\2020\\2020-06-09 Tratando de hacerle caminar.mp4
+Videos\\Rafael\\2020\\2020-06-14 Primeros pasos.mp4
+Videos\\Rafael\\2020\\2020-07-14 Aprendiendo a caminar (1).mp4
+Videos\\Familia\\2019\\2019-11-29 Happy Birthday Papa.mp4
+Videos\\Familia\\2020\\2020-01-16 Efrain hace reir a Rafael.mp4
+Videos\\Familia\\2020\\2020-04-06.mp4
+Videos\\Familia\\2020\\2020-09-05 Feliz cumpleaños Rafael.mp4
+Videos\\Familia\\2020\\2020-09-01 Devocional.mp4
+Videos\\Efrain\\2017\\002. Primer baño.mp4
+Videos\\Efrain\\2017\\003. Primer baño 2.mp4
+Videos\\Efrain\\2017\\004. Mascando la nariz de papa.mp4
+Videos\\Efrain\\2017\\005. Tomando el sol.mp4
+Videos\\Efrain\\2017\\007. Saludos con mama.mp4
+Videos\\Efrain\\2017\\010. Osito despertando.mp4
+Videos\\Efrain\\2017\\009. Cumplemes.mp4
+Videos\\Efrain\\2017\\011. Aprendiendo las vocales.mp4
+Videos\\Efrain\\2017\\006. Tomando biberon.mp4
+Videos\\Efrain\\2017\\008. Saludos con mama 2.mp4
+Videos\\Efrain\\2017\\012. Cantando con mama.mp4
+Videos\\Efrain\\2017\\013. Hablando con papa.mp4
+Videos\\Efrain\\2017\\015. Hablando con mama.mp4
+Videos\\Efrain\\2017\\014. Bailando con mama.mp4
+Videos\\Efrain\\2017\\017. Jugando con papa 2.mp4
+Videos\\Efrain\\2017\\018. Aprendiendo a jugar.mp4
+Videos\\Efrain\\2017\\016. Jugando con papa.mp4
+Videos\\Efrain\\2017\\020. Escondido en su casita.mp4
+Videos\\Efrain\\2017\\019. Bailando con mama en el centro comercial.mp4
+Videos\\Efrain\\2017\\022. Tomando agua por primera vez.mp4
+Videos\\Efrain\\2017\\024. Ejercicios con mama.mp4
+Videos\\Efrain\\2017\\021. Atacado por un leon.mp4
+Videos\\Efrain\\2017\\026. Papa me hace caminar.mp4
+Videos\\Efrain\\2017\\027. Columpiandose con papa.mp4
+Videos\\Efrain\\2017\\023. Comiendo platano por primera vez.mp4
+Videos\\Efrain\\2017\\028. Queriendo bajarse del coquito.mp4
+Videos\\Efrain\\2017\\035. Primera vez en el Mar.mp4
+Videos\\Efrain\\2017\\029. Queriendo bajarse del coquito 2.mp4
+Videos\\Efrain\\2017\\034. Atrapando Ositos.mp4
+Videos\\Efrain\\2017\\031. Primera Papilla.mp4
+Videos\\Efrain\\2017\\033. Mama le hace Reir.mp4
+Videos\\Efrain\\2017\\038. Comiendo Papilla.mp4
+Videos\\Efrain\\2017\\032. Bailando con Mama en la Cebicheria.mp4
+Videos\\Efrain\\2017\\037. Quiere comerse su pie.mp4
+Videos\\Efrain\\2017\\040. Comiendo Papilla 3 (24-11-2017).mp4
+Videos\\Efrain\\2017\\041. Jugando con Tia Maria (26-11-2017).mp4
+Videos\\Efrain\\2017\\039. Comiendo Papilla 2.mp4
+Videos\\Efrain\\2017\\042. Quiere comer Bocadillo (27-11-2017).mp4
+Videos\\Efrain\\2017\\046. Baño en Goslar (05-11-2017).mp4
+Videos\\Efrain\\2017\\047. Con Papi de Goslar (06-11-2017).mp4
+Videos\\Efrain\\2017\\045. Riendo con Papa (05-11-2017).mp4
+Videos\\Efrain\\2017\\049. Quiero Vino (06-11-2017).mp4
+Videos\\Efrain\\2017\\043. Columpiandose en el Parque (28-11-2017).mp4
+Videos\\Efrain\\2017\\044. Aprendiendo las vocales asustado (05-11-2017).mp4
+Videos\\Efrain\\2017\\050. El Efrain se Enfada (07-11-2017).mp4
+Videos\\Efrain\\2017\\048. Con Mami (06-11-2017).mp4
+Videos\\Efrain\\2017\\051. Aprendiendo a usar un Silbato (15-12-2017).mp4
+Videos\\Efrain\\2017\\054. Villancicos en Familia (24-12-2017).mp4
+Videos\\Efrain\\2017\\053. Merienda de Navidad (24-12-2017).mp4
+Videos\\Efrain\\2017\\052. Efrain quiere levantarse y caminar (15-12-2017).mp4
+Videos\\Efrain\\2017\\055. Villancicos en Familia 2 (24-12-2017).mp4
+Videos\\Efrain\\2019\\2019-06-15 De Cumpleaños.mp4
+Videos\\Efrain\\2019\\2019-06-12 Escalando en el parque (2).mp4
+Videos\\Efrain\\2019\\2019-06-12 Escalando en el parque .mp4
+Videos\\Efrain\\2019\\2019-07-05 Saltando en la Casa Hogar (2).mp4
+Videos\\Efrain\\2019\\2019-06-26 Sube y baja con Cristofer.mp4
+Videos\\Efrain\\2019\\2019-07-05 Saltando en la Casa Hogar (3).mp4
+Videos\\Efrain\\2019\\2019-07-15 Jugando con el gato (2).mp4
+Videos\\Efrain\\2019\\2019-07-15 Jugando con el gato.mp4
+Videos\\Efrain\\2019\\2019-07-16 Trampolin.mp4
+Videos\\Efrain\\2019\\2019-08-05 En la feria (2).mp4
+Videos\\Efrain\\2019\\2019-08-05 En la feria (3).mp4
+Videos\\Efrain\\2019\\2019-08-05 En la feria.mp4
+Videos\\Efrain\\2019\\2019-08-25 Vacuna de mentira.mp4
+Videos\\Efrain\\2019\\2019-08-29 Papa no mires.mp4
+Videos\\Efrain\\2019\\2019-09-14 Trampolin en el Monkey Park.mp4
+Videos\\Efrain\\2019\\2019-09-09 Cantando con tia Eli.mp4
+Videos\\Efrain\\2019\\2019-09-06 Salto de la muerte.mp4
+Videos\\Efrain\\2019\\2019-09-14 Trampolin en el Monkey Park (2).mp4
+Videos\\Efrain\\2019\\2019-09-20 Chapaditas con Mery.mp4
+Videos\\Efrain\\2019\\2019-10-08 Acrobacias con papa.mp4
+Videos\\Efrain\\2019\\2019-09-16 Circuito en la Biblioteca.mp4
+Videos\\Efrain\\2019\\2019-10-10 Embistiendo cojines.mp4
+Videos\\Efrain\\2019\\2019-10-16 Botazas.mp4
+Videos\\Efrain\\2019\\2019-10-20 La Caperucita Roja.mp4
+Videos\\Efrain\\2019\\2019-11-01 Piscifactoria.mp4
+Videos\\Efrain\\2019\\2019-11-03 Se ha hecho pis.mp4
+Videos\\Efrain\\2019\\2019-11-15 Escalando a Papa.mp4
+Videos\\Efrain\\2019\\2019-11-15 Plastilina (1).mp4
+Videos\\Efrain\\2019\\2019-11-07 Estudiando palabras.mp4
+Videos\\Efrain\\2019\\2019-11-15 Plastilina (2).mp4
+Videos\\Efrain\\2019\\2019-11-21 Bailando con su tren.mp4
+Videos\\Efrain\\2019\\2019-12-02 Armando el arbolito de Navidad (2).mp4
+Videos\\Efrain\\2019\\2019-12-02 Armando el arbolito de Navidad (3).mp4
+Videos\\Efrain\\2019\\2019-12-02 Armando el arbolito de Navidad (1).mp4
+Videos\\Efrain\\2019\\2019-12-14 Asustando a Mami.mp4
+Videos\\Efrain\\2019\\234. Despacio aburre (02-01-2019).mp4
+Videos\\Efrain\\2019\\235. Bailando soy una taza (04-01-2019).mp4
+Videos\\Efrain\\2019\\243. Dando vueltas en el columpio (17-01-2019).mp4
+Videos\\Efrain\\2019\\246. Comiendo solo (24-01-2019).mp4
+Videos\\Efrain\\2019\\244. Duo musical con mama (19-01-2019).mp4
+Videos\\Efrain\\2019\\247. Maxima concentracion jugando con imanes (27-01-2019).mp4
+Videos\\Efrain\\2019\\248. Jugando en el Monkey Park (27-01-2019).mp4
+Videos\\Efrain\\2019\\245. Saltando en la cama de los papas (22-01-2019).mp4
+Videos\\Efrain\\2019\\249. Aplastando ranas 1 (27-01-2019).mp4
+Videos\\Efrain\\2019\\250. Aplastando ranas 2 (27-01-2019).mp4
+Videos\\Efrain\\2019\\253. Tirando piedras al agua 2 (30-01-2019).mp4
+Videos\\Efrain\\2019\\251. Caminando por el barro (30-01-2019).mp4
+Videos\\Efrain\\2019\\252. Tirando piedras al agua 1 (30-01-2019).mp4
+Videos\\Efrain\\2019\\254. Acariciar a un chancho (30-01-2019).mp4
+Videos\\Efrain\\2019\\258. Payasadas con mama (02-02-2019).mp4
+Videos\\Efrain\\2019\\255. Entrenando habilidad y paciencia (31-01-2019).mp4
+Videos\\Efrain\\2019\\256. Entrenando habilidad y paciencia 2 (31-01-2019).mp4
+Videos\\Efrain\\2019\\257. Pajaritos en la ventana (01-02-2019).mp4
+Videos\\Efrain\\2019\\261. Lamiendo pan con palta (08-02-2019).mp4
+Videos\\Efrain\\2019\\260. Dando de comer a la muñeca (04-02-2019).mp4
+Videos\\Efrain\\2019\\263. Jugando con Cristofer (19-02-2019).mp4
+Videos\\Efrain\\2019\\262. Aprendiendo a saltar en la calle (09-02-2019).mp4
+Videos\\Efrain\\2019\\264. Jugando con Cristofer 2 (19-02-2019).mp4
+Videos\\Efrain\\2019\\265. Circuito de obstaculos para coger una pelota (19-02-2019).mp4
+Videos\\Efrain\\2019\\267. Saltarin (20-02-2019).mp4
+Videos\\Efrain\\2019\\268. Jugando con arena (23-02-2019).mp4
+Videos\\Efrain\\2019\\270. Ayudando a mama con la compra (28-02-2019).mp4
+Videos\\Efrain\\2019\\269. Jugando con arena 2 (23-02-2019).mp4
+Videos\\Efrain\\2019\\272. De compras (11-03-2019).mp4
+Videos\\Efrain\\2019\\274. Berrinche (15-03-2019).mp4
+Videos\\Efrain\\2019\\277. Pisando charcos (18-03-2019).mp4
+Videos\\Efrain\\2019\\273. Siesta con Clarens (14-03-2019).mp4
+Videos\\Efrain\\2019\\275. Bateria casera (16-03-2019).mp4
+Videos\\Efrain\\2019\\271. Ayudando a mama con la compra 2 (28-02-2019).mp4
+Videos\\Efrain\\2019\\276. Practicando habilidad (17-03-2019).mp4
+Videos\\Efrain\\2019\\278. Comiendo cereales (19-03-2019).mp4
+Videos\\Efrain\\2019\\280. Futbol en la azotea (26-03-2019).mp4
+Videos\\Efrain\\2019\\282. Corralito casero (05-04-2019).mp4
+Videos\\Efrain\\2019\\279. Muy ocupado (22-03-2019).mp4
+Videos\\Efrain\\2019\\283. Corralito casero 2 (05-04-2019).mp4
+Videos\\Efrain\\2019\\292. Alpaca (07-04-2019).mp4
+Videos\\Efrain\\2019\\291. Monos (07-05-2019).mp4
+Videos\\Efrain\\2019\\288. Jugando con Elisabet (17-04-2019).mp4
+Videos\\Efrain\\2019\\286. Futbol con las chicas (06-04-2019).mp4
+Videos\\Efrain\\2019\\293. Vicuña y caballo (07-04-2019).mp4
+Videos\\Efrain\\2019\\294. Hablando con el papagayo (07-04-2019).mp4
+Videos\\Efrain\\2019\\297. Estrenando bateria 2 (16-05-2019).mp4
+Videos\\Efrain\\2019\\298. Concierto con mama (19-05-2019).mp4
+Videos\\Efrain\\2019\\299. Decoracion de cumpleaños (20-05-2019).mp4
+Videos\\Efrain\\2019\\296. Estrenando bateria (16-05-2019).mp4
+Videos\\Efrain\\2019\\300. Decoracion de cumpleaños 2 (20-05-2019).mp4
+Videos\\Efrain\\2019\\301. Fiesta de cumpleaños (20-05-2019).mp4
+Videos\\Efrain\\2019\\304. Regalo inesperado (20-05-2019).mp4
+Videos\\Efrain\\2019\\305. Pegando al lobo (22-05-2019).mp4
+Videos\\Efrain\\2019\\308. Regalo inesperado 2 (29-05-2019).mp4
+Videos\\Efrain\\2020\\2020-01-05 Salto a la piscina de bolas.mp4
+Videos\\Efrain\\2020\\2020-01-22 Bailando duro por un premio.mp4
+Videos\\Efrain\\2020\\2020-02-04 Escalando.mp4
+Videos\\Efrain\\2020\\2020-01-22 Bailando Break Dance.mp4
+Videos\\Efrain\\2020\\2020-02-22 Carrito.mp4
+Videos\\Efrain\\2020\\2020-03-09 Coreografia con las chicas.mp4
+Videos\\Efrain\\2020\\2020-02-26 Baile del payaso.mp4
+Videos\\Efrain\\2020\\2020-02-27 Nadando solo.mp4
+Videos\\Efrain\\2020\\2020-03-03 Bailando en el aeropuerto.mp4
+Videos\\Efrain\\2020\\2020-04-04 Locura en el columpio.mp4
+Videos\\Efrain\\2020\\2020-05-20 Cumpleaños feliz.mp4
+Videos\\Efrain\\2020\\2020-05-20 Regalo Hot Wheels (1).mp4
+Videos\\Efrain\\2020\\2020-05-20 Regalo Hot Wheels (2).mp4
+Videos\\Efrain\\2020\\2020-05-20 Regalo señor papa.mp4
+Videos\\Efrain\\2020\\2020-05-20 Regalo tren.mp4
+Videos\\Efrain\\2020\\2020-05-20 Sorpresa de cumpleaños.mp4
+Videos\\Efrain\\2020\\2020-06-26 Colores en Ingles.mp4

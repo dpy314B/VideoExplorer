@@ -1,0 +1,4 @@
+Permitir Editar Titulo de video (sin modificar titulo original del archivo)
+Quitar año debajo de titulo de video, poner tamaño a la altura de la fecha y debajo la duracion
+(En otra pestaña?) poder localizar facilmente videos sin etiquetas de Lugar, Personas o Contenido (funcionalidad temporal para facilitar la etiquetacion)
+Quitar el mensaje de "En movil: http:...." en la cabecera
